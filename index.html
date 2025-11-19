@@ -1,0 +1,3104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-ru="ООО \"NexusByte\" — Ноутбуки будущего" data-en="NexusByte LLC — Laptops of the Future">ООО "NexusByte" — Ноутбуки будущего</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0a0a12">
+    <style>
+        :root {
+            --primary: #00f7ff;
+            --secondary: #ff00d4;
+            --dark: #0a0a12;
+            --light: #ffffff;
+            --accent: #00e6ff;
+            --gray: #aaa;
+            --dark-bg: #0a0a12;
+            --light-bg: #f0f0f0;
+            --dark-text: #ffffff;
+            --light-text: #000000;
+        }
+        [data-theme="light"] {
+            --dark: #f0f0f0;
+            --light: #000000;
+            --accent: #0072ff;
+            --gray: #666;
+            --dark-bg: #f0f0f0;
+            --light-bg: #ffffff;
+            --dark-text: #000000;
+            --light-text: #ffffff;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+        }
+        #auth-widget {
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            background: rgba(10, 10, 18, 0.9);
+            padding: 8px 12px;
+            border-radius: 20px;
+            border: 1px solid var(--primary);
+            z-index: 1000;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+        }
+        [data-theme="light"] #auth-widget {
+            background: rgba(240, 240, 240, 0.9);
+            border: 1px solid var(--accent);
+            color: var(--light-text);
+        }
+        #auth-widget a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+        #auth-widget a:hover {
+            color: var(--primary);
+        }
+        [data-theme="light"] #auth-widget a:hover {
+            color: var(--accent);
+        }
+        header {
+            background: linear-gradient(135deg, var(--dark), #121220);
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+            margin-top: 40px;
+        }
+        [data-theme="light"] header {
+            background: linear-gradient(135deg, var(--dark-bg), #d0d0d0);
+            box-shadow: 0 4px 20px rgba(0, 114, 255, 0.2);
+        }
+        .logo-container {
+            margin-bottom: 1rem;
+            position: relative;
+        }
+        .logo {
+            width: 250px;
+            height: auto;
+            filter: drop-shadow(0 0 10px var(--primary)) drop-shadow(0 0 20px var(--secondary));
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        [data-theme="light"] .logo {
+            filter: drop-shadow(0 0 10px var(--accent)) drop-shadow(0 0 20px #0072ff);
+        }
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 10px var(--primary)) drop-shadow(0 0 20px var(--secondary)); }
+            to { filter: drop-shadow(0 0 20px var(--primary)) drop-shadow(0 0 30px var(--secondary)); }
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin: 1rem 0;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+        [data-theme="light"] h1 {
+            background: linear-gradient(to right, var(--accent), #0072ff);
+            color: transparent;
+            text-shadow: 0 0 10px rgba(0, 114, 255, 0.5);
+        }
+        .slogan {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+        }
+        .user-widget {
+            position: absolute;
+            top: 0;
+            right: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(10, 10, 18, 0.9);
+            padding: 6px 12px;
+            border-radius: 20px;
+            border: 1px solid var(--primary);
+            z-index: 999;
+            display: none;
+        }
+        [data-theme="light"] .user-widget {
+            background: rgba(240, 240, 240, 0.9);
+            border: 1px solid var(--accent);
+            color: var(--light-text);
+        }
+        .user-widget .avatar {
+            width: 32px;
+            height: 32px;
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            object-fit: cover;
+            cursor: pointer;
+        }
+        [data-theme="light"] .user-widget .avatar {
+            border: 2px solid var(--accent);
+        }
+        .user-widget .avatar-placeholder {
+            width: 32px;
+            height: 32px;
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            background: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        [data-theme="light"] .user-widget .avatar-placeholder {
+            background: #ccc;
+            color: #666;
+        }
+        .user-widget #user-display {
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+        .header-menu {
+            background: var(--dark);
+            padding: 0.8rem 1rem;
+            border-top: 1px solid rgba(0, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        [data-theme="light"] .header-menu {
+            background: var(--dark-bg);
+            border-top: 1px solid rgba(0, 114, 255, 0.2);
+            color: var(--light-text);
+        }
+        .header-menu .logo-small {
+            width: 120px;
+            height: auto;
+            filter: drop-shadow(0 0 5px var(--primary));
+        }
+        [data-theme="light"] .header-menu .logo-small {
+            filter: drop-shadow(0 0 5px var(--accent));
+        }
+        .header-menu .nav-links {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+        .header-menu a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+        [data-theme="light"] .header-menu a {
+            color: var(--light-text);
+        }
+        .header-menu a:hover {
+            color: var(--accent);
+            background: rgba(0, 255, 255, 0.1);
+        }
+        [data-theme="light"] .header-menu a:hover {
+            background: rgba(0, 114, 255, 0.1);
+        }
+        .header-menu .location {
+            color: var(--accent);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .header-menu .location::before {
+            content: "📍";
+            font-size: 1.1rem;
+        }
+        #cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .cart-content {
+            background: var(--dark);
+            color: var(--light);
+            width: 90%;
+            max-width: 500px;
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid var(--primary);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.4);
+            position: relative;
+        }
+        [data-theme="light"] .cart-content {
+            background: var(--dark-bg);
+            color: var(--light-text);
+            border: 1px solid var(--accent);
+            box-shadow: 0 0 30px rgba(0, 114, 255, 0.4);
+        }
+        .cart-content h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        [data-theme="light"] .cart-item {
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+        .cart-total {
+            margin-top: 1rem;
+            text-align: right;
+            font-size: 1.3rem;
+            color: var(--primary);
+            font-weight: bold;
+        }
+        [data-theme="light"] .cart-total {
+            color: var(--accent);
+        }
+        .close-cart {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        [data-theme="light"] .close-cart {
+            color: var(--light-text);
+        }
+        .delivery-form {
+            margin-top: 1rem;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.3rem;
+            font-size: 0.95rem;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.6rem;
+            background: rgba(20, 20, 30, 0.6);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            color: white;
+            border-radius: 4px;
+        }
+        [data-theme="light"] .form-group input,
+        [data-theme="light"] .form-group textarea {
+            background: rgba(240, 240, 240, 0.6);
+            border: 1px solid rgba(0, 114, 255, 0.3);
+            color: black;
+        }
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: var(--dark);
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+            margin-top: 0.5rem;
+            cursor: pointer;
+            border: none;
+            width: 100%;
+        }
+        [data-theme="light"] .btn {
+            background: linear-gradient(to right, var(--accent), #0072ff);
+            color: var(--light-bg);
+            box-shadow: 0 0 15px rgba(0, 114, 255, 0.3);
+        }
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.5);
+        }
+        .form-button {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: var(--dark);
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+            margin-top: 0.5rem;
+            cursor: pointer;
+            border: none;
+            width: 100%;
+        }
+        [data-theme="light"] .form-button {
+            background: linear-gradient(to right, var(--accent), #0072ff);
+            color: var(--light-bg);
+            box-shadow: 0 0 15px rgba(0, 114, 255, 0.3);
+        }
+        .form-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.5);
+        }
+        #profile-page {
+            display: none;
+            padding: 2rem 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .profile-header {
+            background: rgba(0, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            text-align: center;
+            position: relative;
+        }
+        [data-theme="light"] .profile-header {
+            background: rgba(0, 114, 255, 0.05);
+            border: 1px solid rgba(0, 114, 255, 0.2);
+        }
+        .back-to-catalog {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(0, 255, 255, 0.2);
+            color: var(--accent);
+            border: none;
+            padding: 6px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        [data-theme="light"] .back-to-catalog {
+            background: rgba(0, 114, 255, 0.2);
+            color: var(--accent);
+        }
+        .avatar-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 0;
+            object-fit: cover;
+            border: 2px solid var(--primary);
+            background: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 2rem;
+        }
+        [data-theme="light"] .profile-avatar {
+            border: 2px solid var(--accent);
+            background: #ccc;
+            color: #666;
+        }
+        .avatar-upload {
+            margin-top: 0.5rem;
+            background: rgba(0, 255, 255, 0.2);
+            color: var(--accent);
+            border: none;
+            padding: 0.3rem 0.6rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        [data-theme="light"] .avatar-upload {
+            background: rgba(0, 114, 255, 0.2);
+            color: var(--accent);
+        }
+        #avatar-input {
+            display: none;
+        }
+        #user-display-profile {
+            display: block;
+            color: var(--accent);
+            font-weight: bold;
+            margin-top: 0.5rem;
+        }
+        .profile-settings {
+            background: rgba(10, 10, 18, 0.6);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+        }
+        [data-theme="light"] .profile-settings {
+            background: rgba(240, 240, 240, 0.6);
+            border: 1px solid rgba(0, 114, 255, 0.2);
+        }
+        .profile-settings h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        .profile-settings .form-group {
+            margin-bottom: 1rem;
+        }
+        .order-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .order-item {
+            background: rgba(0, 255, 255, 0.05);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            position: relative;
+        }
+        [data-theme="light"] .order-item {
+            background: rgba(0, 114, 255, 0.05);
+            border: 1px solid rgba(0, 114, 255, 0.2);
+        }
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+        .order-details {
+            margin-top: 0.5rem;
+            font-size: 0.95rem;
+            color: #aaa;
+        }
+        [data-theme="light"] .order-details {
+            color: #666;
+        }
+        .cancel-order-btn {
+            background: linear-gradient(to right, #ff416c, #ff4b2b);
+            margin-top: 0.75rem;
+            padding: 0.5rem;
+            font-size: 0.95rem;
+            width: auto;
+        }
+        .logout-btn {
+            background: linear-gradient(to right, #ff416c, #ff4b2b);
+            margin-top: 2rem;
+            width: 100%;
+        }
+        .cart-preview {
+            background: rgba(0, 255, 255, 0.05);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+        }
+        [data-theme="light"] .cart-preview {
+            background: rgba(0, 114, 255, 0.05);
+            border: 1px solid rgba(0, 114, 255, 0.2);
+        }
+        .cart-preview h3 {
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+        .cart-preview-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        [data-theme="light"] .cart-preview-item {
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+        .cart-preview-total {
+            margin-top: 0.5rem;
+            text-align: right;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        [data-theme="light"] .cart-preview-total {
+            color: var(--accent);
+        }
+        #login-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        .login-content {
+            background: var(--dark);
+            color: var(--light);
+            width: 90%;
+            max-width: 400px;
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid var(--primary);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.4);
+            position: relative;
+        }
+        [data-theme="light"] .login-content {
+            background: var(--dark-bg);
+            color: var(--light-text);
+            border: 1px solid var(--accent);
+            box-shadow: 0 0 30px rgba(0, 114, 255, 0.4);
+        }
+        .login-content h3 {
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        .forgot-password {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            display: block;
+            text-align: center;
+        }
+        .forgot-password:hover {
+            color: var(--primary);
+        }
+        [data-theme="light"] .forgot-password:hover {
+            color: var(--accent);
+        }
+        .auth-toggle {
+            text-align: center;
+            margin-top: 1rem;
+            color: var(--accent);
+            cursor: pointer;
+            text-decoration: underline;
+        }
+        #recovery-modal,
+        #change-password-modal,
+        #support-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        .recovery-content,
+        .change-password-content,
+        .support-content {
+            background: var(--dark);
+            color: var(--light);
+            width: 90%;
+            max-width: 400px;
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid var(--primary);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.4);
+            position: relative;
+        }
+        [data-theme="light"] .recovery-content,
+        [data-theme="light"] .change-password-content,
+        [data-theme="light"] .support-content {
+            background: var(--dark-bg);
+            color: var(--light-text);
+            border: 1px solid var(--accent);
+            box-shadow: 0 0 30px rgba(0, 114, 255, 0.4);
+        }
+        .recovery-content h3,
+        .change-password-content h3,
+        .support-content h3 {
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        .recovery-message,
+        .support-message {
+            background: rgba(0, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            text-align: center;
+            font-weight: bold;
+            color: var(--accent);
+        }
+        [data-theme="light"] .recovery-message,
+        [data-theme="light"] .support-message {
+            background: rgba(0, 114, 255, 0.1);
+        }
+        .support-btn {
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            margin-top: 1rem;
+            width: 100%;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .product-card {
+            background: rgba(20, 20, 30, 0.6);
+            border-radius: 12px;
+            padding: 1.2rem;
+            text-align: center;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+        [data-theme="light"] .product-card {
+            background: rgba(240, 240, 240, 0.6);
+            border: 1px solid rgba(0, 114, 255, 0.2);
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 255, 255, 0.2);
+        }
+        [data-theme="light"] .product-card:hover {
+            box-shadow: 0 10px 20px rgba(0, 114, 255, 0.2);
+        }
+        .product-image {
+            width: 100%;
+            height: 180px;
+            object-fit: contain;
+            margin-bottom: 1rem;
+        }
+        .product-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+        .product-specs {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 0.8rem;
+        }
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 0.5rem 0;
+        }
+        [data-theme="light"] .product-price {
+            color: var(--accent);
+        }
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        .product-rating {
+            color: gold;
+            margin: 0.25rem 0;
+        }
+        .product-stock {
+            color: var(--primary);
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+        .no-reviews {
+            text-align: center;
+            opacity: 0.7;
+            margin: 2rem 0;
+        }
+        .about-section {
+            background: rgba(10, 10, 18, 0.6);
+            padding: 2rem 1rem;
+            margin-top: 2rem;
+        }
+        [data-theme="light"] .about-section {
+            background: rgba(240, 240, 240, 0.6);
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .feature-card {
+            background: rgba(20, 20, 30, 0.6);
+            border-radius: 10px;
+            padding: 1.5rem;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        [data-theme="light"] .feature-card {
+            background: rgba(240, 240, 240, 0.6);
+            border: 1px solid rgba(0, 114, 255, 0.2);
+        }
+        .feature-card h3 {
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+        .faq-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: space-between;
+        }
+        .faq-column {
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+        }
+        .faq-item {
+            background: rgba(20, 20, 30, 0.6);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 0.8rem;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        [data-theme="light"] .faq-item {
+            background: rgba(240, 240, 240, 0.6);
+            border: 1px solid rgba(0, 114, 255, 0.2);
+        }
+        .faq-item h4 {
+            color: var(--accent);
+            margin: 0;
+            flex: 1;
+        }
+        .faq-item .toggle {
+            width: 24px;
+            height: 24px;
+            background: rgba(0, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 1rem;
+        }
+        [data-theme="light"] .faq-item .toggle {
+            background: rgba(0, 114, 255, 0.2);
+        }
+        .faq-item.active .toggle {
+            background: var(--accent);
+            color: var(--dark);
+        }
+        [data-theme="light"] .faq-item.active .toggle {
+            background: var(--accent);
+            color: var(--light-bg);
+        }
+        .faq-answer {
+            padding: 1rem;
+            background: rgba(0, 255, 255, 0.05);
+            border-radius: 8px;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            margin-top: 0.5rem;
+            display: none;
+        }
+        [data-theme="light"] .faq-answer {
+            background: rgba(0, 114, 255, 0.05);
+            border: 1px solid rgba(0, 114, 255, 0.2);
+        }
+        .ask-question-btn {
+            display: block;
+            width: 100%;
+            margin: 2rem auto 1rem;
+            text-align: center;
+            padding: 1rem;
+            background: rgba(20, 20, 30, 0.6);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 30px;
+            color: var(--accent);
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        [data-theme="light"] .ask-question-btn {
+            background: rgba(240, 240, 240, 0.6);
+            border: 1px solid rgba(0, 114, 255, 0.2);
+        }
+        .ask-question-btn:hover {
+            background: rgba(0, 255, 255, 0.1);
+        }
+        [data-theme="light"] .ask-question-btn:hover {
+            background: rgba(0, 114, 255, 0.1);
+        }
+        .question-form {
+            background: rgba(20, 20, 30, 0.6);
+            border-radius: 10px;
+            padding: 2rem;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            margin-top: 1rem;
+            display: none;
+        }
+        [data-theme="light"] .question-form {
+            background: rgba(240, 240, 240, 0.6);
+            border: 1px solid rgba(0, 114, 255, 0.2);
+        }
+        .question-form h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        .question-form p {
+            text-align: center;
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+        .question-form .form-group {
+            margin-bottom: 1rem;
+        }
+        .question-form .form-group label {
+            display: block;
+            margin-bottom: 0.3rem;
+            font-size: 0.95rem;
+        }
+        .question-form input,
+        .question-form textarea {
+            width: 100%;
+            padding: 0.6rem;
+            background: rgba(20, 20, 30, 0.6);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            color: white;
+            border-radius: 4px;
+        }
+        [data-theme="light"] .question-form input,
+        [data-theme="light"] .question-form textarea {
+            background: rgba(240, 240, 240, 0.6);
+            border: 1px solid rgba(0, 114, 255, 0.3);
+            color: black;
+        }
+        .question-form .btn {
+            background: linear-gradient(to right, #ff6b6b, #ff416c);
+            color: var(--dark);
+            width: 100%;
+            margin-top: 1rem;
+        }
+        [data-theme="light"] .question-form .btn {
+            background: linear-gradient(to right, #ff6b6b, #ff416c);
+            color: var(--light-bg);
+        }
+        .reviews-section-all {
+            margin-top: 2rem;
+        }
+        .review-item {
+            background: rgba(20, 20, 30, 0.6);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+        }
+        [data-theme="light"] .review-item {
+            background: rgba(240, 240, 240, 0.6);
+            border: 1px solid rgba(0, 114, 255, 0.2);
+        }
+        .review-author {
+            font-weight: bold;
+            color: var(--accent);
+        }
+        .review-product {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            margin-left: 0.5rem;
+        }
+        [data-theme="light"] .review-product {
+            color: #0072ff;
+        }
+        .review-text {
+            margin-top: 0.5rem;
+            font-style: italic;
+            opacity: 0.9;
+        }
+        .review-rating {
+            color: gold;
+        }
+        .review-image {
+            max-width: 100%;
+            margin-top: 0.5rem;
+            border-radius: 8px;
+        }
+        #documentation {
+            display: none;
+            padding: 2rem 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .documentation-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+        }
+        .back-to-main {
+            background: rgba(0, 255, 255, 0.2);
+            color: var(--accent);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        [data-theme="light"] .back-to-main {
+            background: rgba(0, 114, 255, 0.2);
+            color: var(--accent);
+        }
+        .documentation-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            background-color: rgba(20, 20, 30, 0.6);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+        }
+        [data-theme="light"] .documentation-table {
+            background-color: rgba(240, 240, 240, 0.6);
+            border: 1px solid rgba(0, 114, 255, 0.2);
+        }
+        .documentation-table th,
+        .documentation-table td {
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            padding: 0.75rem;
+            text-align: left;
+        }
+        [data-theme="light"] .documentation-table th,
+        [data-theme="light"] .documentation-table td {
+            border: 1px solid rgba(0, 114, 255, 0.3);
+        }
+        .documentation-table th {
+            background-color: rgba(0, 255, 255, 0.1);
+            color: var(--accent);
+        }
+        [data-theme="light"] .documentation-table th {
+            background-color: rgba(0, 114, 255, 0.1);
+        }
+        .staff-schedule {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            background-color: rgba(20, 20, 30, 0.6);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+        }
+        [data-theme="light"] .staff-schedule {
+            background-color: rgba(240, 240, 240, 0.6);
+            border: 1px solid rgba(0, 114, 255, 0.2);
+        }
+        .staff-schedule th,
+        .staff-schedule td {
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            padding: 0.75rem;
+            text-align: left;
+        }
+        [data-theme="light"] .staff-schedule th,
+        [data-theme="light"] .staff-schedule td {
+            border: 1px solid rgba(0, 114, 255, 0.3);
+        }
+        .staff-schedule th {
+            background-color: rgba(0, 255, 255, 0.1);
+            color: var(--accent);
+        }
+        [data-theme="light"] .staff-schedule th {
+            background-color: rgba(0, 114, 255, 0.1);
+        }
+        .staff-schedule .total-row {
+            font-weight: bold;
+            background-color: rgba(0, 255, 255, 0.05);
+            border-top: 2px solid var(--primary);
+        }
+        [data-theme="light"] .staff-schedule .total-row {
+            border-top: 2px solid var(--accent);
+        }
+        .staff-schedule .signature {
+            text-align: right;
+            font-style: italic;
+            margin-top: 2rem;
+        }
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            .header-menu .nav-links {
+                gap: 0.8rem;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .header-menu .location {
+                order: -1;
+                font-size: 0.85rem;
+            }
+            .header-menu .logo-small {
+                width: 100px;
+            }
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            #auth-widget {
+                top: 10px;
+                left: 10px;
+                padding: 6px 10px;
+                font-size: 0.9rem;
+            }
+            .user-widget {
+                gap: 6px;
+                padding: 4px 8px;
+            }
+            .user-widget .avatar {
+                width: 28px;
+                height: 28px;
+            }
+            .user-widget #user-display {
+                font-size: 0.8rem;
+            }
+            .user-widget .avatar-placeholder {
+                width: 28px;
+                height: 28px;
+                font-size: 1rem;
+            }
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            .faq-column {
+                min-width: 100%;
+            }
+        }
+        .lang-switcher {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(10, 10, 18, 0.9);
+            padding: 5px 10px;
+            border-radius: 15px;
+            border: 1px solid var(--primary);
+            z-index: 1001;
+            color: var(--accent);
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+        [data-theme="light"] .lang-switcher {
+            background: rgba(240, 240, 240, 0.9);
+            border: 1px solid var(--accent);
+            color: var(--light-text);
+        }
+        .theme-switcher {
+            position: absolute;
+            top: 10px;
+            right: 50px;
+            background: rgba(10, 10, 18, 0.9);
+            padding: 5px 10px;
+            border-radius: 15px;
+            border: 1px solid var(--primary);
+            z-index: 1001;
+            color: var(--accent);
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+        [data-theme="light"] .theme-switcher {
+            background: rgba(240, 240, 240, 0.9);
+            border: 1px solid var(--accent);
+            color: var(--light-text);
+        }
+        .compare-section {
+            margin-top: 2rem;
+            padding: 1rem;
+            background: rgba(20, 20, 30, 0.6);
+            border-radius: 10px;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+        }
+        [data-theme="light"] .compare-section {
+            background: rgba(240, 240, 240, 0.6);
+            border: 1px solid rgba(0, 114, 255, 0.2);
+        }
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        .compare-table th,
+        .compare-table td {
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            padding: 0.75rem;
+            text-align: left;
+        }
+        [data-theme="light"] .compare-table th,
+        [data-theme="light"] .compare-table td {
+            border: 1px solid rgba(0, 114, 255, 0.3);
+        }
+        .compare-table th {
+            background-color: rgba(0, 255, 255, 0.1);
+            color: var(--accent);
+        }
+        [data-theme="light"] .compare-table th {
+            background-color: rgba(0, 114, 255, 0.1);
+        }
+        .frequently-bought {
+            margin-top: 2rem;
+            padding: 1rem;
+            background: rgba(20, 20, 30, 0.6);
+            border-radius: 10px;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+        }
+        [data-theme="light"] .frequently-bought {
+            background: rgba(240, 240, 240, 0.6);
+            border: 1px solid rgba(0, 114, 255, 0.2);
+        }
+        .configurator-section {
+            margin-top: 2rem;
+            padding: 1rem;
+            background: rgba(20, 20, 30, 0.6);
+            border-radius: 10px;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+        }
+        [data-theme="light"] .configurator-section {
+            background: rgba(240, 240, 240, 0.6);
+            border: 1px solid rgba(0, 114, 255, 0.2);
+        }
+        .configurator-option {
+            margin-bottom: 1rem;
+        }
+        .configurator-option label {
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+        .configurator-option select {
+            width: 100%;
+            padding: 0.5rem;
+            background: rgba(20, 20, 30, 0.6);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            color: white;
+            border-radius: 4px;
+        }
+        [data-theme="light"] .configurator-option select {
+            background: rgba(240, 240, 240, 0.6);
+            border: 1px solid rgba(0, 114, 255, 0.3);
+            color: black;
+        }
+        .chatbot-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1002;
+        }
+        .chatbot-btn {
+            background: var(--primary);
+            color: var(--dark);
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+        }
+        .chatbot-window {
+            display: none;
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            width: 300px;
+            background: var(--dark);
+            border: 1px solid var(--primary);
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+        }
+        [data-theme="light"] .chatbot-window {
+            background: var(--dark-bg);
+            border: 1px solid var(--accent);
+            box-shadow: 0 0 20px rgba(0, 114, 255, 0.3);
+        }
+        .chatbot-header {
+            background: rgba(0, 255, 255, 0.1);
+            padding: 0.5rem;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+            color: var(--accent);
+            font-weight: bold;
+        }
+        .chatbot-messages {
+            height: 200px;
+            overflow-y: auto;
+            padding: 0.5rem;
+            color: var(--light);
+        }
+        [data-theme="light"] .chatbot-messages {
+            color: var(--light-text);
+        }
+        .chatbot-input {
+            display: flex;
+            padding: 0.5rem;
+        }
+        .chatbot-input input {
+            flex: 1;
+            padding: 0.3rem;
+            background: rgba(20, 20, 30, 0.6);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            color: white;
+            border-radius: 4px;
+        }
+        [data-theme="light"] .chatbot-input input {
+            background: rgba(240, 240, 240, 0.6);
+            border: 1px solid rgba(0, 114, 255, 0.3);
+            color: black;
+        }
+        .chatbot-input button {
+            margin-left: 0.3rem;
+            background: var(--primary);
+            color: var(--dark);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        [data-theme="light"] .chatbot-input button {
+            background: var(--accent);
+            color: var(--light-bg);
+        }
+        .preorder-section {
+            margin-top: 1rem;
+            padding: 0.5rem;
+            background: rgba(255, 165, 0, 0.2);
+            border-radius: 8px;
+            border: 1px solid orange;
+            color: orange;
+            text-align: center;
+        }
+        .coupon-section {
+            margin-top: 1rem;
+            padding: 0.5rem;
+            background: rgba(0, 255, 0, 0.2);
+            border-radius: 8px;
+            border: 1px solid limegreen;
+            color: limegreen;
+            text-align: center;
+        }
+        .newsletter-section {
+            margin-top: 2rem;
+            padding: 1rem;
+            background: rgba(20, 20, 30, 0.6);
+            border-radius: 10px;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            text-align: center;
+        }
+        [data-theme="light"] .newsletter-section {
+            background: rgba(240, 240, 240, 0.6);
+            border: 1px solid rgba(0, 114, 255, 0.2);
+        }
+        .newsletter-section input {
+            padding: 0.5rem;
+            width: 70%;
+            margin-right: 0.5rem;
+            background: rgba(20, 20, 30, 0.6);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            color: white;
+            border-radius: 4px;
+        }
+        [data-theme="light"] .newsletter-section input {
+            background: rgba(240, 240, 240, 0.6);
+            border: 1px solid rgba(0, 114, 255, 0.3);
+            color: black;
+        }
+        .newsletter-section button {
+            padding: 0.5rem 1rem;
+            background: var(--primary);
+            color: var(--dark);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        [data-theme="light"] .newsletter-section button {
+            background: var(--accent);
+            color: var(--light-bg);
+        }
+        .filters-section {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(20, 20, 30, 0.6);
+            border-radius: 10px;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+        }
+        [data-theme="light"] .filters-section {
+            background: rgba(240, 240, 240, 0.6);
+            border: 1px solid rgba(0, 114, 255, 0.2);
+        }
+        .filter-group {
+            margin-bottom: 0.5rem;
+        }
+        .filter-group label {
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+        .filter-group input,
+        .filter-group select {
+            width: 100%;
+            padding: 0.3rem;
+            background: rgba(20, 20, 30, 0.6);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            color: white;
+            border-radius: 4px;
+        }
+        [data-theme="light"] .filter-group input,
+        [data-theme="light"] .filter-group select {
+            background: rgba(240, 240, 240, 0.6);
+            border: 1px solid rgba(0, 114, 255, 0.3);
+            color: black;
+        }
+        .sort-section {
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        .sort-section select {
+            padding: 0.5rem;
+            background: rgba(20, 20, 30, 0.6);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            color: white;
+            border-radius: 4px;
+        }
+        [data-theme="light"] .sort-section select {
+            background: rgba(240, 240, 240, 0.6);
+            border: 1px solid rgba(0, 114, 255, 0.3);
+            color: black;
+        }
+        .cart-animation {
+            position: fixed;
+            font-size: 2rem;
+            z-index: 9999;
+            pointer-events: none;
+            animation: flyToCart 1s ease-in forwards;
+        }
+        @keyframes flyToCart {
+            to {
+                opacity: 0;
+                transform: translate(var(--target-x), var(--target-y));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="theme-switcher" id="theme-switcher">🌙</div>
+    <div class="lang-switcher" id="lang-switcher">EN</div>
+    <div id="auth-widget">
+        <a href="#" id="open-login">Вход / Регистрация</a>
+    </div>
+    <header>
+        <div class="logo-container">
+            <img src="https://i.postimg.cc/NFVwvmWN/1760697197.png" alt='Логотип ООО "NexusByte"' class="logo">
+            <div class="user-widget">
+                <img id="user-avatar" class="avatar" src="" alt="Аватар" style="display: none;">
+                <div id="avatar-placeholder" class="avatar-placeholder">👤</div>
+                <span id="user-display"></span>
+            </div>
+        </div>
+        <h1 data-ru="ООО \"NexusByte\"" data-en="NexusByte LLC">ООО "NexusByte"</h1>
+        <p class="slogan" data-ru="Технологии будущего — уже сегодня" data-en="Future technologies — today">Технологии будущего — уже сегодня</p>
+        <div class="header-menu">
+            <a href="#home"><img src="https://i.postimg.cc/bJ7b8Kg1/2025-10-18-170743194.png" alt="Логотип" class="logo-small"></a>
+            <div class="nav-links">
+                <a href="#catalog" data-ru="Ноутбуки" data-en="Laptops">Ноутбуки</a>
+                <a href="#catalog" data-ru="Каталог" data-en="Catalog">Каталог</a>
+                <a href="#documentation" data-ru="Документация" data-en="Documentation">Документация</a>
+                <a href="#about" data-ru="О нас" data-en="About Us">О нас</a>
+                <a href="#about" data-ru="Услуги" data-en="Services">Услуги</a>
+                <a href="#" id="open-support" data-ru="Поддержка" data-en="Support">Поддержка</a>
+                <a href="#about" data-ru="Компания" data-en="Company">Компания</a>
+            </div>
+            <div style="font-size: 1.5rem; cursor: pointer;" id="cart-trigger">🛒</div>
+            <div class="location" data-ru="Москва" data-en="Moscow">Москва</div>
+        </div>
+    </header>
+    <div id="cart-modal" class="modal">
+        <div class="cart-content">
+            <button class="close-cart" id="close-cart">&times;</button>
+            <h3 data-ru="Ваша корзина" data-en="Your Cart">Ваша корзина</h3>
+            <div id="cart-items">Корзина пуста</div>
+            <div class="cart-total">Итого: ₽0</div>
+            <div class="frequently-bought" id="frequently-bought-section" style="display: none;">
+                <h4 data-ru="С этим товаром часто покупают" data-en="Frequently bought with">С этим товаром часто покупают</h4>
+                <div id="frequently-bought-items"></div>
+            </div>
+            <div class="coupon-section">
+                <label for="coupon-input" data-ru="Введите промокод:" data-en="Enter coupon:">Введите промокод:</label>
+                <input type="text" id="coupon-input" placeholder="SALE10">
+                <button id="apply-coupon-btn" data-ru="Применить" data-en="Apply">Применить</button>
+                <div id="coupon-message"></div>
+            </div>
+            <div class="delivery-form">
+                <div class="form-group">
+                    <label for="delivery-address" data-ru="Адрес доставки" data-en="Delivery Address">Адрес доставки</label>
+                    <input type="text" id="delivery-address" placeholder="г. Москва, ул. Ленина, д. 10, кв. 5" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone-number" data-ru="Номер телефона для связи" data-en="Contact Phone Number">Номер телефона для связи</label>
+                    <input type="tel" id="phone-number" placeholder="+7 (999) 123-45-67" required>
+                </div>
+                <div class="form-group">
+                    <label for="pickup-point" data-ru="Пункт выдачи (можно вписать свой)" data-en="Pickup Point (or write your own)">Пункт выдачи (можно вписать свой)</label>
+                    <input type="text" id="pickup-point" placeholder="Москва, Центральный (ул. Тверская, 1)" required>
+                </div>
+            </div>
+            <button id="checkout-btn" class="btn" style="display:none;" data-ru="Перейти к оплате" data-en="Proceed to Payment">Перейти к оплате</button>
+        </div>
+    </div>
+    <div id="login-modal">
+        <div class="login-content">
+            <button class="close-cart" id="close-login">&times;</button>
+            <h3 id="auth-title" data-ru="Вход в личный кабинет" data-en="Personal Account Login">Вход в личный кабинет</h3>
+            <form id="auth-form">
+                <div class="form-group">
+                    <label for="auth-username" data-ru="Логин" data-en="Username">Логин</label>
+                    <input type="text" id="auth-username" placeholder="Введите ваш логин" required minlength="3">
+                </div>
+                <div class="form-group">
+                    <label for="auth-password" data-ru="Пароль" data-en="Password">Пароль</label>
+                    <input type="password" id="auth-password" placeholder="Введите пароль" required minlength="6">
+                </div>
+                <button type="submit" class="btn" id="auth-submit-btn" data-ru="Войти" data-en="Login">Войти</button>
+                <a href="#" class="forgot-password" id="show-recovery" data-ru="Забыли пароль?" data-en="Forgot Password?">Забыли пароль?</a>
+            </form>
+            <div class="auth-toggle" id="toggle-auth-mode" data-ru="Нет аккаунта? Зарегистрироваться" data-en="No account? Register">Нет аккаунта? Зарегистрироваться</div>
+        </div>
+    </div>
+    <div id="recovery-modal">
+        <div class="recovery-content">
+            <button class="close-cart" id="close-recovery">&times;</button>
+            <h3 data-ru="Восстановление пароля" data-en="Password Recovery">Восстановление пароля</h3>
+            <form id="recovery-form">
+                <div class="form-group">
+                    <label for="recovery-username" data-ru="Ваш логин" data-en="Your Username">Ваш логин</label>
+                    <input type="text" id="recovery-username" placeholder="Введите ваш логин" required minlength="3">
+                </div>
+                <button type="submit" class="btn" data-ru="Получить временный пароль" data-en="Get Temporary Password">Получить временный пароль</button>
+            </form>
+            <div id="recovery-result" class="recovery-message" style="display: none;"></div>
+        </div>
+    </div>
+    <div id="change-password-modal">
+        <div class="change-password-content">
+            <button class="close-cart" id="close-change-password">&times;</button>
+            <h3 data-ru="Изменение пароля" data-en="Change Password">Изменение пароля</h3>
+            <form id="change-password-form">
+                <div class="form-group">
+                    <label for="current-password" data-ru="Текущий пароль" data-en="Current Password">Текущий пароль</label>
+                    <input type="password" id="current-password" placeholder="Введите текущий пароль" required>
+                </div>
+                <div class="form-group">
+                    <label for="new-password" data-ru="Новый пароль" data-en="New Password">Новый пароль</label>
+                    <input type="password" id="new-password" placeholder="Введите новый пароль" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label for="confirm-password" data-ru="Подтвердите пароль" data-en="Confirm Password">Подтвердите пароль</label>
+                    <input type="password" id="confirm-password" placeholder="Подтвердите новый пароль" required>
+                </div>
+                <button type="submit" class="btn" data-ru="Изменить пароль" data-en="Change Password">Изменить пароль</button>
+            </form>
+        </div>
+    </div>
+    <div id="support-modal">
+        <div class="support-content">
+            <button class="close-cart" id="close-support">&times;</button>
+            <h3 data-ru="Обратиться в техническую поддержку" data-en="Contact Technical Support">Обратиться в техническую поддержку</h3>
+            <form id="support-form">
+                <div class="form-group">
+                    <label for="support-name" data-ru="Ваше имя *" data-en="Your Name *">Ваше имя *</label>
+                    <input type="text" id="support-name" placeholder="Введите ваше имя" required minlength="2">
+                </div>
+                <div class="form-group">
+                    <label for="support-email" data-ru="Email *" data-en="Email *">Email *</label>
+                    <input type="email" id="support-email" placeholder="Ваш email для обратной связи" required>
+                </div>
+                <div class="form-group">
+                    <label for="support-phone" data-ru="Телефон *" data-en="Phone *">Телефон *</label>
+                    <input type="tel" id="support-phone" placeholder="+7 (999) 123-45-67" required>
+                </div>
+                <div class="form-group">
+                    <label for="support-message" data-ru="Сообщение *" data-en="Message *">Сообщение *</label>
+                    <textarea id="support-message" rows="5" placeholder="Опишите вашу проблему или вопрос" required minlength="10"></textarea>
+                </div>
+                <button type="submit" class="btn support-btn" data-ru="Отправить в техподдержку" data-en="Send to Support">Отправить в техподдержку</button>
+            </form>
+            <div id="support-result" class="support-message" style="display: none;"></div>
+        </div>
+    </div>
+    <div id="profile-page">
+        <div class="profile-header">
+            <button class="back-to-catalog" id="back-to-catalog">← Каталог</button>
+            <div class="avatar-container">
+                <img id="profile-avatar" class="profile-avatar" src="" alt="Аватар">
+                <button class="avatar-upload" id="change-avatar-btn" data-ru="Изменить аватар" data-en="Change Avatar">Изменить аватар</button>
+                <input type="file" id="avatar-input" accept="image/*">
+            </div>
+            <div id="user-display-profile"></div>
+            <p data-ru="Управление вашими заказами и профилем" data-en="Manage your orders and profile">Управление вашими заказами и профилем</p>
+            <button id="export-profile-btn" class="btn" style="margin-top: 1rem;" data-ru="Экспорт данных профиля" data-en="Export Profile Data">Экспорт данных профиля</button>
+        </div>
+        <div class="profile-settings">
+            <h3 data-ru="Настройки профиля" data-en="Profile Settings">Настройки профиля</h3>
+            <div class="form-group">
+                <label for="profile-phone" data-ru="Номер телефона" data-en="Phone Number">Номер телефона</label>
+                <input type="tel" id="profile-phone" placeholder="+7 (999) 123-45-67">
+            </div>
+            <div class="form-group">
+                <label for="profile-address" data-ru="Адрес доставки" data-en="Delivery Address">Адрес доставки</label>
+                <input type="text" id="profile-address" placeholder="г. Москва, ул. Ленина, д. 10, кв. 5">
+            </div>
+            <div class="form-group">
+                <label for="profile-pickup" data-ru="Пункт выдачи (можно вписать свой)" data-en="Pickup Point (or write your own)">Пункт выдачи (можно вписать свой)</label>
+                <input type="text" id="profile-pickup" placeholder="Москва, Центральный (ул. Тверская, 1)">
+            </div>
+            <button id="save-profile-btn" class="btn" data-ru="Сохранить настройки" data-en="Save Settings">Сохранить настройки</button>
+        </div>
+        <div class="cart-preview">
+            <h3 data-ru="Ваша корзина" data-en="Your Cart">Ваша корзина</h3>
+            <div id="cart-preview-items">Корзина пуста</div>
+            <div class="cart-preview-total">Итого: ₽0</div>
+            <button id="go-to-checkout" class="btn" style="margin-top: 1rem;" data-ru="Оформить заказ" data-en="Place Order">Оформить заказ</button>
+        </div>
+        <div class="order-list" id="paid-orders"></div>
+        <button id="change-password-btn" class="btn" style="margin-top: 1rem;" data-ru="Изменить пароль" data-en="Change Password">Изменить пароль</button>
+        <button id="logout-btn" class="btn logout-btn" data-ru="Выйти" data-en="Logout">Выйти</button>
+    </div>
+    <div id="documentation">
+        <div class="documentation-header">
+            <h2 data-ru="Документация" data-en="Documentation">Документация</h2>
+            <button class="back-to-main" id="back-to-main">← Каталог</button>
+        </div>
+        <h3 data-ru="Трудовой договор" data-en="Employment Contract">Трудовой договор</h3>
+        <table class="documentation-table">
+            <thead>
+                <tr>
+                    <th data-ru="#" data-en="#">№</th>
+                    <th data-ru="ФИО" data-en="Full Name">ФИО</th>
+                    <th data-ru="Должность" data-en="Position">Должность</th>
+                    <th data-ru="Тип договора" data-en="Contract Type">Тип договора</th>
+                    <th data-ru="Дата приёма" data-en="Hire Date">Дата приёма</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Царапкин Альфа Викторович</td>
+                    <td>Генеральный директор</td>
+                    <td>Бессрочный</td>
+                    <td>15.04.2025</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Иванова Анна Сергеевна</td>
+                    <td>Менеджер по продажам</td>
+                    <td>Бессрочный</td>
+                    <td>05.05.2025</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Петров Дмитрий Алексеевич</td>
+                    <td>Специалист техподдержки</td>
+                    <td>Бессрочный</td>
+                    <td>06.05.2025</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>Соколова Елена Олеговна</td>
+                    <td>Контент-менеджер</td>
+                    <td>Бессрочный</td>
+                    <td>07.05.2025</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>Кузнецов Игорь Романович</td>
+                    <td>Курьер</td>
+                    <td>Бессрочный</td>
+                    <td>08.05.2025</td>
+                </tr>
+            </tbody>
+        </table>
+        <h3 style="margin-top: 2rem;" data-ru="Штатное расписание" data-en="Staff Schedule">Штатное расписание</h3>
+        <table class="staff-schedule">
+            <thead>
+                <tr>
+                    <th rowspan="2" data-ru="Наименование подразделения" data-en="Department Name">Наименование подразделения</th>
+                    <th rowspan="2" data-ru="Должность" data-en="Position">Должность</th>
+                    <th rowspan="2" data-ru="ед." data-en="unit">ед.</th>
+                    <th colspan="2" data-ru="Оклад (руб)" data-en="Salary (RUB)">Оклад (руб)</th>
+                </tr>
+                <tr>
+                    <th data-ru="Ставка" data-en="Rate">Ставка</th>
+                    <th data-ru="Сумма" data-en="Amount">Сумма</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td colspan="2" data-ru="Администрация" data-en="Administration">Администрация</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td data-ru="Генеральный директор" data-en="General Director">Генеральный директор</td>
+                    <td>1</td>
+                    <td>80 000</td>
+                    <td>80 000</td>
+                </tr>
+                <tr>
+                    <td colspan="2" data-ru="Отдел продаж" data-en="Sales Department">Отдел продаж</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td data-ru="Менеджер по продажам" data-en="Sales Manager">Менеджер по продажам</td>
+                    <td>1</td>
+                    <td>50 000</td>
+                    <td>50 000</td>
+                </tr>
+                <tr>
+                    <td colspan="2" data-ru="Техническая поддержка" data-en="Technical Support">Техническая поддержка</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td data-ru="Специалист техподдержки" data-en="Support Specialist">Специалист техподдержки</td>
+                    <td>1</td>
+                    <td>45 000</td>
+                    <td>45 000</td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr class="total-row">
+                    <td colspan="2" data-ru="ИТОГО" data-en="TOTAL">ИТОГО</td>
+                    <td>3</td>
+                    <td></td>
+                    <td>175 000</td>
+                </tr>
+            </tfoot>
+        </table>
+        <div class="signature" data-ru="Генеральный директор<br>____________________ /Царапкин А.В./<br>«10» октября 2025 г." data-en="General Director<br>____________________ /Tsarapkin A.V./<br>October 10, 2025">Генеральный директор<br>____________________ /Царапкин А.В./<br>«10» октября 2025 г.</div>
+    </div>
+    <main id="main-content">
+        <section id="catalog">
+            <h2 data-ru="Популярные модели (24 ноутбука)" data-en="Popular Models (24 Laptops)">Популярные модели (24 ноутбука)</h2>
+            <div class="sort-section">
+                <label for="sort-by" data-ru="Сортировать по:" data-en="Sort by:">Сортировать по:</label>
+                <select id="sort-by">
+                    <option value="default" data-ru="По умолчанию" data-en="Default">По умолчанию</option>
+                    <option value="price-asc" data-ru="Цена: по возрастанию" data-en="Price: Low to High">Цена: по возрастанию</option>
+                    <option value="price-desc" data-ru="Цена: по убыванию" data-en="Price: High to Low">Цена: по убыванию</option>
+                    <option value="rating-desc" data-ru="Рейтингу" data-en="Rating">Рейтингу</option>
+                </select>
+            </div>
+            <div class="filters-section">
+                <div class="filter-group">
+                    <label for="filter-price-min" data-ru="Цена от (₽):" data-en="Price from (RUB):">Цена от (₽):</label>
+                    <input type="number" id="filter-price-min" placeholder="0">
+                </div>
+                <div class="filter-group">
+                    <label for="filter-price-max" data-ru="Цена до (₽):" data-en="Price up to (RUB):">Цена до (₽):</label>
+                    <input type="number" id="filter-price-max" placeholder="200000">
+                </div>
+                <div class="filter-group">
+                    <label for="filter-ram" data-ru="ОЗУ:" data-en="RAM:">ОЗУ:</label>
+                    <select id="filter-ram">
+                        <option value="" data-ru="Любая" data-en="Any">Любая</option>
+                        <option value="8">8 ГБ</option>
+                        <option value="16">16 ГБ</option>
+                        <option value="32">32 ГБ</option>
+                        <option value="64">64 ГБ</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-ssd" data-ru="Накопитель:" data-en="Storage:">Накопитель:</label>
+                    <select id="filter-ssd">
+                        <option value="" data-ru="Любой" data-en="Any">Любой</option>
+                        <option value="256">256 ГБ</option>
+                        <option value="512">512 ГБ</option>
+                        <option value="1000">1 ТБ</option>
+                        <option value="2000">2 ТБ</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-type" data-ru="Тип:" data-en="Type:">Тип:</label>
+                    <select id="filter-type">
+                        <option value="" data-ru="Любой" data-en="Any">Любой</option>
+                        <option value="gaming" data-ru="Игровой" data-en="Gaming">Игровой</option>
+                        <option value="business" data-ru="Бизнес" data-en="Business">Бизнес</option>
+                        <option value="ultrabook" data-ru="Ультрабук" data-en="Ultrabook">Ультрабук</option>
+                    </select>
+                </div>
+                <button id="apply-filters-btn" class="btn" data-ru="Применить фильтры" data-en="Apply Filters">Применить фильтры</button>
+            </div>
+            <div class="compare-section" id="compare-section" style="display: none;">
+                <h3 data-ru="Сравнение товаров" data-en="Product Comparison">Сравнение товаров</h3>
+                <button id="compare-btn" class="btn" data-ru="Сравнить выбранные" data-en="Compare Selected">Сравнить выбранные</button>
+                <div id="compare-results"></div>
+            </div>
+            <div class="products-grid" id="products-container"></div>
+        </section>
+        <section id="reviews">
+            <h2 data-ru="Все отзывы покупателей" data-en="All Customer Reviews">Все отзывы покупателей</h2>
+            <div id="average-rating" style="text-align: center; margin: 0.5rem 0; color: gold; font-size: 1.1rem;"></div>
+            <div style="text-align: center; margin: 1rem 0;">
+                <input type="text" id="review-search" placeholder="Поиск по отзывам..." style="padding: 0.5rem; width: 100%; max-width: 500px; background: rgba(30,30,40,0.7); border: 1px solid var(--primary); color: white; border-radius: 8px;">
+            </div>
+            <div id="all-reviews-container"></div>
+            <div class="reviews-section-all">
+                <h3 style="color: var(--accent); margin-top: 2rem;" data-ru="Оставить отзыв о сайте" data-en="Leave a Review About the Site">Оставить отзыв о сайте</h3>
+                <form class="review-form-all" id="global-review-form">
+                    <div class="form-group">
+                        <label for="review-author-global" data-ru="Ваше имя *" data-en="Your Name *">Ваше имя *</label>
+                        <input type="text" id="review-author-global" placeholder="Введите ваше имя" required minlength="2" value="">
+                    </div>
+                    <div class="form-group">
+                        <label for="review-text-global" data-ru="Ваш отзыв *" data-en="Your Review *">Ваш отзыв *</label>
+                        <textarea id="review-text-global" rows="4" placeholder="Опишите ваш опыт на сайте" required minlength="10"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label data-ru="Оценка" data-en="Rating">Оценка</label>
+                        <div id="stars-container" style="display: flex; gap: 0.2rem; margin-top: 0.3rem;">
+                            <span class="star" data-value="1">☆</span>
+                            <span class="star" data-value="2">☆</span>
+                            <span class="star" data-value="3">☆</span>
+                            <span class="star" data-value="4">☆</span>
+                            <span class="star" data-value="5">☆</span>
+                        </div>
+                        <input type="hidden" id="review-rating" value="5">
+                    </div>
+                    <div class="form-group">
+                        <label for="review-image" data-ru="Прикрепить фото (необязательно)" data-en="Attach a photo (optional)">Прикрепить фото (необязательно)</label>
+                        <input type="file" id="review-image" accept="image/*">
+                    </div>
+                    <button type="submit" class="form-button" data-ru="Отправить отзыв" data-en="Submit Review">Отправить отзыв</button>
+                </form>
+            </div>
+        </section>
+        <section id="about">
+            <h2 style="text-align: center; margin-bottom: 1.5rem; background: linear-gradient(to right, var(--primary), var(--secondary)); -webkit-background-clip: text; background-clip: text; color: transparent;" data-ru="О нас" data-en="About Us">О нас</h2>
+            <div class="about-section">
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <h3 data-ru="Комплектующие в наличии" data-en="Components in Stock">Комплектующие в наличии</h3>
+                    </div>
+                    <div class="feature-card">
+                        <h3 data-ru="Гарантия до 3х лет" data-en="Warranty up to 3 Years">Гарантия до 3х лет</h3>
+                    </div>
+                    <div class="feature-card">
+                        <h3 data-ru="Тестируем сборки перед отправкой" data-en="We Test Assemblies Before Shipping">Тестируем сборки перед отправкой</h3>
+                    </div>
+                    <div class="feature-card">
+                        <h3 data-ru="Гарантийная доставка за наш счёт" data-en="Warranty Delivery at Our Expense">Гарантийная доставка за наш счёт</h3>
+                    </div>
+                </div>
+                <div class="faq-section">
+                    <div class="faq-column">
+                        <div class="faq-item">
+                            <h4 data-ru="Подробнее про гарантию" data-en="More About Warranty">Подробнее про гарантию</h4>
+                            <div class="toggle">+</div>
+                        </div>
+                        <div class="faq-answer" data-ru="Мы предоставляем расширенную гарантию на все наши ноутбуки сроком до 3 лет. Гарантия покрывает любые производственные дефекты. Для получения гарантийного обслуживания достаточно обратиться в нашу службу поддержки." data-en="We provide an extended warranty on all our laptops for up to 3 years. The warranty covers any manufacturing defects. To receive warranty service, simply contact our support team.">Мы предоставляем расширенную гарантию на все наши ноутбуки сроком до 3 лет. Гарантия покрывает любые производственные дефекты. Для получения гарантийного обслуживания достаточно обратиться в нашу службу поддержки.</div>
+                        <div class="faq-item">
+                            <h4 data-ru="Есть ли у нас рассрочка?" data-en="Do we offer installment plans?">Есть ли у нас рассрочка?</h4>
+                            <div class="toggle">+</div>
+                        </div>
+                        <div class="faq-answer" data-ru="Да, мы предлагаем рассрочку без переплат на 2-3 месяца для всех наших клиентов. Подробности уточняйте у менеджера при оформлении заказа." data-en="Yes, we offer an interest-free installment plan for 2-3 months for all our customers. Details can be clarified with the manager when placing an order.">Да, мы предлагаем рассрочку без переплат на 2-3 месяца для всех наших клиентов. Подробности уточняйте у менеджера при оформлении заказа.</div>
+                        <div class="faq-item">
+                            <h4 data-ru="Оригинальные ли у нас комплектующие?" data-en="Are our components original?">Оригинальные ли у нас комплектующие?</h4>
+                            <div class="toggle">+</div>
+                        </div>
+                        <div class="faq-answer" data-ru="Все комплектующие, используемые в наших ноутбуках, являются оригинальными и поставляются напрямую от официальных дистрибьюторов. Мы не используем б/у или неоригинальные детали." data-en="All components used in our laptops are original and supplied directly from official distributors. We do not use used or non-original parts.">Все комплектующие, используемые в наших ноутбуках, являются оригинальными и поставляются напрямую от официальных дистрибьюторов. Мы не используем б/у или неоригинальные детали.</div>
+                        <div class="faq-item">
+                            <h4 data-ru="Можно ли менять комплектующие в сборке?" data-en="Can components be changed in the assembly?">Можно ли менять комплектующие в сборке?</h4>
+                            <div class="toggle">+</div>
+                        </div>
+                        <div class="faq-answer" data-ru="Да, вы можете выбрать любые комплектующие из нашего каталога. Наши инженеры соберут ноутбук именно под ваши требования. Просто сообщите нам, что вам нужно." data-en="Yes, you can choose any components from our catalog. Our engineers will assemble the laptop specifically to your requirements. Just let us know what you need.">Да, вы можете выбрать любые комплектующие из нашего каталога. Наши инженеры соберут ноутбук именно под ваши требования. Просто сообщите нам, что вам нужно.</div>
+                    </div>
+                    <div class="faq-column">
+                        <div class="faq-item">
+                            <h4 data-ru="Подробнее о доставке" data-en="More About Delivery">Подробнее о доставке</h4>
+                            <div class="toggle">+</div>
+                        </div>
+                        <div class="faq-answer" data-ru="Мы сотрудничаем с надежными транспортными компаниями. Доставка осуществляется по всей России. Сроки доставки зависят от вашего региона." data-en="We cooperate with reliable transport companies. Delivery is available throughout Russia. Delivery times depend on your region.">Мы сотрудничаем с надежными транспортными компаниями. Доставка осуществляется по всей России. Сроки доставки зависят от вашего региона.</div>
+                        <div class="faq-item">
+                            <h4 data-ru="Условия бесплатной доставки" data-en="Free Delivery Conditions">Условия бесплатной доставки</h4>
+                            <div class="toggle">+</div>
+                        </div>
+                        <div class="faq-answer" data-ru="Бесплатная доставка предоставляется на заказы от 50 000 рублей. Для заказов меньше этой суммы стоимость доставки рассчитывается индивидуально." data-en="Free delivery is provided for orders over 50,000 rubles. For orders below this amount, the delivery cost is calculated individually.">Бесплатная доставка предоставляется на заказы от 50 000 рублей. Для заказов меньше этой суммы стоимость доставки рассчитывается индивидуально.</div>
+                        <div class="faq-item">
+                            <h4 data-ru="Апгрейд" data-en="Upgrade">Апгрейд</h4>
+                            <div class="toggle">+</div>
+                        </div>
+                        <div class="faq-answer" data-ru="Мы предлагаем услуги апгрейда для уже купленных ноутбуков. Вы можете увеличить объем оперативной памяти, заменить жесткий диск на SSD или установить более мощный процессор." data-en="We offer upgrade services for already purchased laptops. You can increase the amount of RAM, replace the hard drive with an SSD, or install a more powerful processor.">Мы предлагаем услуги апгрейда для уже купленных ноутбуков. Вы можете увеличить объем оперативной памяти, заменить жесткий диск на SSD или установить более мощный процессор.</div>
+                        <div class="faq-item">
+                            <h4 data-ru="Сроки сборки и отправки" data-en="Assembly and Shipping Times">Сроки сборки и отправки</h4>
+                            <div class="toggle">+</div>
+                        </div>
+                        <div class="faq-answer" data-ru="Сборка ноутбука занимает от 1 до 3 рабочих дней. После сборки и тестирования мы сразу же отправляем его вам. Общее время от заказа до получения — от 2 до 7 дней." data-en="Laptop assembly takes 1 to 3 working days. After assembly and testing, we ship it to you immediately. The total time from order to receipt is 2 to 7 days.">Сборка ноутбука занимает от 1 до 3 рабочих дней. После сборки и тестирования мы сразу же отправляем его вам. Общее время от заказа до получения — от 2 до 7 дней.</div>
+                    </div>
+                </div>
+                <button class="ask-question-btn" id="ask-question-btn" data-ru="ЗАДАТЬ СВОЙ ВОПРОС" data-en="ASK YOUR QUESTION">ЗАДАТЬ СВОЙ ВОПРОС</button>
+                <div class="question-form" id="question-form">
+                    <h3 data-ru="Онлайн расчет за 5 минут" data-en="Online Calculation in 5 Minutes">Онлайн расчет за 5 минут</h3>
+                    <p data-ru="Укажите контактный email, на который наш менеджер сможет вам перезвонить" data-en="Specify a contact email for our manager to call you back">Укажите контактный email, на который наш менеджер сможет вам перезвонить</p>
+                    <div class="form-group">
+                        <label for="question-name" data-ru="Имя" data-en="Name">Имя</label>
+                        <input type="text" id="question-name" placeholder="Ваше имя" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="question-email" data-ru="Email" data-en="Email">Email</label>
+                        <input type="email" id="question-email" placeholder="Ваш email" required>
+                    </div>
+                    <button type="submit" class="btn" data-ru="Отправить заявку" data-en="Submit Request">Отправить заявку</button>
+                </div>
+            </div>
+        </section>
+        <section id="contacts" style="margin-top: 3rem;">
+            <h2 style="text-align: center; margin-bottom: 1.5rem; background: linear-gradient(to right, var(--primary), var(--secondary)); -webkit-background-clip: text; background-clip: text; color: transparent;" data-ru="Свяжитесь с нами" data-en="Contact Us">Свяжитесь с нами</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 2rem; align-items: flex-start;">
+                <div style="flex: 1; min-width: 300px; background: rgba(10, 10, 18, 0.6); border: 1px solid rgba(0, 255, 255, 0.2); border-radius: 16px; padding: 2rem; box-shadow: 0 8px 20px rgba(0, 255, 255, 0.1);">
+                    <h3 style="color: var(--accent); margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.6rem;" data-ru="📞 Контактная информация" data-en="📞 Contact Information">📞 Контактная информация</h3>
+                    <p style="margin: 0.8rem 0; display: flex; align-items: center; gap: 0.6rem;" data-ru="📍 г. Москва, ул. Технопарковая, д. 10" data-en="📍 Moscow, Technopark St., 10">📍 г. Москва, ул. Технопарковая, д. 10</p>
+                    <p style="margin: 0.8rem 0; display: flex; align-items: center; gap: 0.6rem;">📱 +79959079760 (Константин)</p>
+                    <p style="margin: 0.8rem 0; display: flex; align-items: center; gap: 0.6rem;">✉️ krovangelov@bk.ru</p>
+                    <p style="margin: 0.8rem 0; display: flex; align-items: center; gap: 0.6rem;" data-ru="🕒 Пн–Пт: 9:00–18:00" data-en="🕒 Mon–Fri: 9:00–18:00">🕒 Пн–Пт: 9:00–18:00</p>
+                </div>
+                <div style="flex: 1; min-width: 300px; background: rgba(10, 10, 18, 0.6); border: 1px solid rgba(0, 255, 255, 0.2); border-radius: 16px; padding: 2rem; box-shadow: 0 8px 20px rgba(0, 255, 255, 0.1);">
+                    <h3 style="color: var(--accent); margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.6rem;" data-ru="💬 Напишите нам" data-en="💬 Write to Us">💬 Напишите нам</h3>
+                    <form class="contact-form" style="display: flex; flex-direction: column; gap: 1rem;">
+                        <input type="text" placeholder="Ваше имя *" required style="padding: 0.75rem; background: rgba(20, 20, 30, 0.7); border: 1px solid rgba(0, 255, 255, 0.3); color: white; border-radius: 8px; font-size: 1rem;">
+                        <input type="email" placeholder="Email *" required style="padding: 0.75rem; background: rgba(20, 20, 30, 0.7); border: 1px solid rgba(0, 255, 255, 0.3); color: white; border-radius: 8px; font-size: 1rem;">
+                        <input type="tel" placeholder="Телефон" style="padding: 0.75rem; background: rgba(20, 20, 30, 0.7); border: 1px solid rgba(0, 255, 255, 0.3); color: white; border-radius: 8px; font-size: 1rem;">
+                        <textarea rows="4" placeholder="Сообщение *" required style="padding: 0.75rem; background: rgba(20, 20, 30, 0.7); border: 1px solid rgba(0, 255, 255, 0.3); color: white; border-radius: 8px; font-size: 1rem; resize: vertical;"></textarea>
+                        <button type="submit" class="btn" style="width: 100%;" data-ru="Отправить" data-en="Send">Отправить</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+        <div class="newsletter-section">
+            <h3 data-ru="Подпишитесь на новости и скидки" data-en="Subscribe for news and discounts">Подпишитесь на новости и скидки</h3>
+            <input type="email" id="newsletter-email" placeholder="Ваш email">
+            <button id="newsletter-subscribe-btn" data-ru="Подписаться" data-en="Subscribe">Подписаться</button>
+        </div>
+    </main>
+    <footer>
+        <p data-ru="&copy; 2025 ООО \"NexusByte\". Все права защищены." data-en="&copy; 2025 NexusByte LLC. All rights reserved.">&copy; 2025 ООО "NexusByte". Все права защищены.</p>
+        <div class="social-links">
+            <a href="#">📱 VK</a>
+            <a href="#">📘 Telegram</a>
+            <a href="#">🐦 Twitter</a>
+            <a href="#">📸 Instagram</a>
+        </div>
+        <p data-ru="Продажа ноутбуков с доставкой по всей России" data-en="Laptop sales with delivery throughout Russia">Продажа ноутбуков с доставкой по всей России</p>
+    </footer>
+    <div class="chatbot-container">
+        <button class="chatbot-btn" id="chatbot-btn">💬</button>
+        <div class="chatbot-window" id="chatbot-window">
+            <div class="chatbot-header">🤖 Бот поддержки</div>
+            <div class="chatbot-messages" id="chatbot-messages">
+                <div>Привет! Чем могу помочь?</div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chatbot-input" placeholder="Напишите вопрос...">
+                <button id="chatbot-send-btn">➤</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        // --- Добавленные данные ---
+        const laptopImages = {
+            "NexusByte Slim V3": "https://i.postimg.cc/fbZwGBt9/1762775997-1.png",
+            "NexusByte Rugged R1": "https://i.postimg.cc/QC5NLPbP/1762776165.png",
+            "NexusByte Touch T5": "https://i.postimg.cc/3R0Yp6PY/1762776242.png",
+            "NexusByte Budget B2": "https://i.postimg.cc/28ZLm96J/1762779348.png",
+            "NexusByte Elite E9": "https://i.postimg.cc/fy0yzkw9/1762779396.png",
+            "NexusByte Convertible K4": "https://i.postimg.cc/CKLjFC95/1762779440.png",
+            "NexusByte Business B7": "https://i.postimg.cc/jdHNPkbH/1762779591.png",
+            "NexusByte Gaming G5": "https://i.postimg.cc/Fs4krgL4/1762779634.png",
+            "NexusByte Chrome C1": "https://i.postimg.cc/0Q4GX6WY/1762780143.png"
+        };
+        const laptops = [
+            { id: 1, name: "NexusByte Pro X1", specs: "Intel Core i7, 16GB RAM, 512GB SSD, 15.6\" FullHD", price: 89990, customImage: "https://i.postimg.cc/hjDH6p3d/2025-10-17-135446468.png", type: "business", ram: 16, ssd: 512, stock: 5, rating: 4.7 },
+            { id: 2, name: "NexusByte UltraBook M2", specs: "AMD Ryzen 9, 32GB RAM, 1TB NVMe, 14\" OLED", price: 129990, customImage: "https://i.postimg.cc/BQKwhrQy/2025-10-17-135607685.png", type: "ultrabook", ram: 32, ssd: 1000, stock: 2, rating: 4.9 },
+            { id: 3, name: "NexusByte Gamer Z9", specs: "RTX 4070, Intel i9, 64GB RAM, 17.3\" 144Hz", price: 189990, customImage: "https://i.postimg.cc/K8ncypQM/2025-10-17-140301662.png", type: "gaming", ram: 64, ssd: 2000, stock: 1, rating: 4.8 },
+            { id: 4, name: "NexusByte Mini S1", specs: "Intel Core i5, 8GB RAM, 256GB SSD, 13.3\" IPS", price: 49990, customImage: "https://i.postimg.cc/sDzwcw1Q/2025-10-17-142016815.png", type: "ultrabook", ram: 8, ssd: 256, stock: 8, rating: 4.3 },
+            { id: 5, name: "NexusByte Air Lite", specs: "M2 Chip, 16GB RAM, 512GB SSD, 13.6\" Retina", price: 119990, customImage: "https://i.postimg.cc/MTPfQZc0/2025-10-17-143139701.png", type: "ultrabook", ram: 16, ssd: 512, stock: 3, rating: 4.6 },
+            { id: 6, name: "NexusByte Workstation T7", specs: "Xeon W-11955M, 64GB ECC, 2TB SSD, 17\" 4K", price: 299990, customImage: "https://i.postimg.cc/2yYjyPGK/2025-10-17-143431534.png", type: "business", ram: 64, ssd: 2000, stock: 1, rating: 4.9 },
+            { id: 7, name: "NexusByte Student E5", specs: "Intel Core i3, 8GB RAM, 256GB SSD, 14\" HD", price: 34990, customImage: "https://i.postimg.cc/mk3YFWss/2025-10-17-143936011.png", type: "business", ram: 8, ssd: 256, stock: 15, rating: 4.1 },
+            { id: 8, name: "NexusByte Creator C8", specs: "RTX 4080, i7-13700H, 32GB RAM, 16\" QHD+", price: 199990, customImage: "https://i.postimg.cc/gjcJ4ChL/2025-10-17-144059707.png", type: "gaming", ram: 32, ssd: 1000, stock: 2, rating: 4.85 },
+            { id: 9, name: "NexusByte Slim V3", specs: "Ryzen 7 7840U, 16GB RAM, 1TB SSD, 14\" 2.8K", price: 94990, imgId: 109, type: "ultrabook", ram: 16, ssd: 1000, stock: 7, rating: 4.5 },
+            { id: 10, name: "NexusByte Rugged R1", specs: "Intel i5, 16GB RAM, 512GB SSD, MIL-STD-810H", price: 109990, imgId: 110, type: "business", ram: 16, ssd: 512, stock: 4, rating: 4.4 },
+            { id: 11, name: "NexusByte Touch T5", specs: "i7-1360P, 16GB RAM, 512GB SSD, 13.5\" Touch", price: 104990, imgId: 111, type: "ultrabook", ram: 16, ssd: 512, stock: 6, rating: 4.6 },
+            { id: 12, name: "NexusByte Budget B2", specs: "Celeron N5105, 8GB RAM, 128GB eMMC, 15.6\"", price: 24990, imgId: 112, type: "business", ram: 8, ssd: 128, stock: 20, rating: 3.9 },
+            { id: 13, name: "NexusByte Elite E9", specs: "i9-13900HX, 64GB RAM, 2TB SSD, RTX 4090", price: 349990, imgId: 113, type: "gaming", ram: 64, ssd: 2000, stock: 0, rating: 4.95 },
+            { id: 14, name: "NexusByte Convertible K4", specs: "Ryzen 5 7535U, 16GB RAM, 512GB SSD, 14\" 360°", price: 79990, imgId: 114, type: "ultrabook", ram: 16, ssd: 512, stock: 9, rating: 4.2 },
+            { id: 15, name: "NexusByte Business B7", specs: "i7-1365U, 16GB RAM, 1TB SSD, Fingerprint", price: 99990, imgId: 115, type: "business", ram: 16, ssd: 1000, stock: 5, rating: 4.55 },
+            { id: 16, name: "NexusByte Gaming G5", specs: "RTX 4060, i5-13500H, 16GB RAM, 15.6\" 165Hz", price: 114990, imgId: 116, type: "gaming", ram: 16, ssd: 512, stock: 3, rating: 4.45 },
+            { id: 17, name: "NexusByte Chrome C1", specs: "Intel N100, 8GB RAM, 128GB SSD, ChromeOS", price: 29990, imgId: 117, type: "ultrabook", ram: 8, ssd: 128, stock: 12, rating: 4.0 },
+            { id: 18, name: "NexusByte DualScreen D2", specs: "i7-13700H, 32GB RAM, 1TB SSD, Secondary 12.5\"", price: 179990, imgId: 118, type: "business", ram: 32, ssd: 1000, stock: 2, rating: 4.75 },
+            { id: 19, name: "NexusByte LongLife L3", specs: "Ryzen 7 7735U, 16GB RAM, 1TB SSD, 20h Battery", price: 89990, imgId: 119, type: "ultrabook", ram: 16, ssd: 1000, stock: 10, rating: 4.65 },
+            { id: 20, name: "NexusByte Studio S7", specs: "RTX 4070, i9-13900H, 64GB RAM, 17\" Mini-LED", price: 259990, imgId: 120, type: "gaming", ram: 64, ssd: 2000, stock: 1, rating: 4.88 },
+            { id: 21, name: "NexusByte Nano N1", specs: "Snapdragon X Elite, 16GB RAM, 512GB SSD, 13\"", price: 124990, imgId: 121, type: "ultrabook", ram: 16, ssd: 512, stock: 4, rating: 4.7 },
+            { id: 22, name: "NexusByte Edu E3", specs: "Intel N200, 8GB RAM, 256GB SSD, Education OS", price: 26990, imgId: 122, type: "business", ram: 8, ssd: 256, stock: 18, rating: 4.05 },
+            { id: 23, name: "NexusByte Max M9", specs: "i9-13980HX, 128GB RAM, 4TB SSD, RTX 4090", price: 449990, imgId: 123, type: "gaming", ram: 128, ssd: 4000, stock: 0, rating: 4.99 },
+            { id: 24, name: "NexusByte Flex F6", specs: "Ryzen 9 7940HS, 32GB RAM, 2TB SSD, 16\" OLED", price: 169990, imgId: 124, type: "ultrabook", ram: 32, ssd: 2000, stock: 3, rating: 4.8 },
+        ];
+        const frequentlyBoughtWith = {
+            1: [2, 4], // Pro X1 -> UltraBook M2, Mini S1
+            3: [8, 20], // Gamer Z9 -> Creator C8, Studio S7
+            // ... и т.д.
+        };
+        const defaultAccessories = [
+            { id: 999, name: "Мышь беспроводная", price: 2990 },
+            { id: 998, name: "Сумка для ноутбука", price: 3990 },
+            { id: 997, name: "Внешний SSD 1 ТБ", price: 12990 },
+        ];
+        // --- Конец добавленных данных ---
+        let cart = JSON.parse(localStorage.getItem('nexusbyte_cart')) || [];
+        let currentUser = JSON.parse(localStorage.getItem('nexusbyte_user')) || null;
+        let isRegisterMode = false;
+        let currentLanguage = 'ru';
+        let currentTheme = localStorage.getItem('nexusbyte_theme') || 'dark';
+        let lastReviewTime = parseInt(localStorage.getItem('nexusbyte_last_review_time')) || 0;
+        let compareList = JSON.parse(localStorage.getItem('nexusbyte_compare_list')) || [];
+        let appliedCoupon = localStorage.getItem('nexusbyte_coupon') || null;
+        let couponDiscount = 0;
+        // --- ИНИЦИАЛИЗАЦИЯ ТЕМЫ ---
+        document.body.setAttribute('data-theme', currentTheme);
+        document.getElementById('theme-switcher').textContent = currentTheme === 'dark' ? '☀️' : '🌙';
+        // --- ФУНКЦИИ ---
+        function saveCart() {
+            localStorage.setItem('nexusbyte_cart', JSON.stringify(cart));
+            updateCartUI();
+        }
+        function updateCartUI() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-trigger').innerHTML = count > 0 ? `🛒<span style="color:var(--secondary); font-weight:bold; margin-left:4px;">${count}</span>` : '🛒';
+        }
+        function renderCartModal() {
+            const modalItems = document.getElementById('cart-items');
+            const totalEl = document.querySelector('.cart-total');
+            const checkoutBtn = document.getElementById('checkout-btn');
+            const freqSection = document.getElementById('frequently-bought-section');
+            const freqItemsContainer = document.getElementById('frequently-bought-items');
+            if (cart.length === 0) {
+                modalItems.innerHTML = '<p>Корзина пуста</p>';
+                totalEl.textContent = 'Итого: ₽0';
+                checkoutBtn.style.display = 'none';
+                freqSection.style.display = 'none';
+                return;
+            }
+            let html = '';
+            let total = 0;
+            let firstItemId = null;
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                if (firstItemId === null) firstItemId = item.id; // Берем первый товар для "часто покупают"
+                html += `
+                    <div class="cart-item">
+                        <div>
+                            <div>${item.name}</div>
+                            <div style="font-size:0.9rem; color:#aaa;">${item.quantity} × ₽${item.price.toLocaleString('ru-RU')}</div>
+                        </div>
+                        <div>
+                            <div>₽${itemTotal.toLocaleString('ru-RU')}</div>
+                            <button class="btn-remove" data-index="${index}" style="background:none; border:none; color:var(--secondary); cursor:pointer; font-size:0.9rem; margin-top:4px;">Удалить</button>
+                        </div>
+                    </div>
+                `;
+            });
+            modalItems.innerHTML = html;
+            total = total * (1 - couponDiscount); // Применяем скидку
+            totalEl.textContent = `Итого: ₽${total.toLocaleString('ru-RU')}`;
+            checkoutBtn.style.display = 'block';
+            // Часто покупают
+            if (firstItemId && frequentlyBoughtWith[firstItemId]) {
+                freqItemsContainer.innerHTML = frequentlyBoughtWith[firstItemId].map(id => {
+                    const acc = defaultAccessories.find(a => a.id === id) || laptops.find(l => l.id === id);
+                    if (acc) {
+                        return `<div>${acc.name} (+ ₽${acc.price}) <button class="btn-add-freq" data-id="${acc.id}">Добавить</button></div>`;
+                    }
+                    return '';
+                }).join('');
+                freqSection.style.display = 'block';
+            } else {
+                freqSection.style.display = 'none';
+            }
+        }
+        function loadReviews() {
+            const saved = localStorage.getItem('nexusbyte_reviews');
+            return saved ? JSON.parse(saved) : {};
+        }
+        function saveReviews(reviews) {
+            localStorage.setItem('nexusbyte_reviews', JSON.stringify(reviews));
+        }
+        function formatDateTime(date) {
+            const options = { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' };
+            return new Date(date).toLocaleDateString('ru-RU', options);
+        }
+        function calculateAverageRating() {
+            const reviews = loadReviews();
+            const siteReviews = reviews['site'] || [];
+            if (siteReviews.length === 0) return 0;
+            const sum = siteReviews.reduce((acc, r) => acc + (r.rating || 0), 0);
+            return (sum / siteReviews.length).toFixed(1);
+        }
+        function filterReviews(reviewsHTML, query) {
+            if (!query.trim()) return reviewsHTML;
+            const container = document.createElement('div');
+            container.innerHTML = reviewsHTML;
+            const items = container.querySelectorAll('.review-item');
+            items.forEach(item => {
+                const text = item.textContent.toLowerCase();
+                if (text.includes(query.toLowerCase())) {
+                    item.style.display = '';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+            return container.innerHTML;
+        }
+        function renderAllReviews() {
+            const reviews = loadReviews();
+            const container = document.getElementById('all-reviews-container');
+            let allReviewsHTML = '';
+            let hasAny = false;
+            const siteReviews = reviews['site'] || [];
+            siteReviews.forEach(r => {
+                hasAny = true;
+                const avatar = r.avatar || 'https://via.placeholder.com/40/333333/ffffff?text=👤';
+                const isOwn = currentUser && (currentUser.username === r.author);
+                const replySection = `
+                    <div class="review-reply">
+                        <form class="reply-form" data-parent="${r.id || ''}">
+                            <textarea placeholder="Ваш ответ..." rows="2" required minlength="5"></textarea>
+                            <button type="submit" class="btn-reply" data-ru="Ответить" data-en="Reply">Ответить</button>
+                        </form>
+                        ${r.replies && r.replies.length ? r.replies.map(rep => `<div class="reply-item"><span class="reply-author">${rep.author}</span> <span class="reply-date">${formatDateTime(rep.timestamp)}</span><p>${rep.text}</p></div>`).join('') : ''}
+                    </div>
+                `;
+                allReviewsHTML += `
+                    <div class="review-item" data-id="${r.id || ''}">
+                        <img src="${avatar}" alt="Аватар" class="review-avatar">
+                        <div class="review-content">
+                            <div class="review-header">
+                                <span class="review-author">${r.author}</span>
+                                <span class="review-date">${formatDateTime(r.timestamp)}</span>
+                            </div>
+                            <div class="review-rating">${'★'.repeat(r.rating || 5)}${'☆'.repeat(5 - (r.rating || 5))}</div>
+                            <p class="review-text">${r.text}</p>
+                            ${r.image ? `<img src="${r.image}" alt="Фото отзыва" class="review-image">` : ''}
+                            <div class="review-actions">
+                                ${isOwn ? `<button class="btn-edit" data-id="${r.id || ''}">Редактировать</button> <button class="btn-delete" data-id="${r.id || ''}">Удалить</button>` : ''}
+                                <button class="btn-reply-toggle">Ответить</button>
+                            </div>
+                            <div class="review-reply-section" style="display:none;">${replySection}</div>
+                        </div>
+                    </div>
+                `;
+            });
+            for (const laptopId in reviews) {
+                if (laptopId === 'site') continue;
+                const laptop = laptops.find(l => l.id == laptopId);
+                if (!laptop) continue;
+                const productReviews = reviews[laptopId] || [];
+                if (productReviews.length === 0) continue;
+                allReviewsHTML += `<h3 style="margin-top: 2rem; color: var(--accent);" data-ru="Отзывы о: ${laptop.name}" data-en="Reviews for: ${laptop.name}">Отзывы о: ${laptop.name}</h3>`;
+                productReviews.forEach(r => {
+                    hasAny = true;
+                    const avatar = r.avatar || 'https://via.placeholder.com/40/333333/ffffff?text=👤';
+                    const isOwn = currentUser && (currentUser.username === r.author);
+                    const replySection = `
+                        <div class="review-reply">
+                            <form class="reply-form" data-product="${laptopId}" data-parent="${r.id || ''}">
+                                <textarea placeholder="Ваш ответ..." rows="2" required minlength="5"></textarea>
+                                <button type="submit" class="btn-reply" data-ru="Ответить" data-en="Reply">Ответить</button>
+                            </form>
+                            ${r.replies && r.replies.length ? r.replies.map(rep => `<div class="reply-item"><span class="reply-author">${rep.author}</span> <span class="reply-date">${formatDateTime(rep.timestamp)}</span><p>${rep.text}</p></div>`).join('') : ''}
+                        </div>
+                    `;
+                    allReviewsHTML += `
+                        <div class="review-item" data-id="${r.id || ''}">
+                            <img src="${avatar}" alt="Аватар" class="review-avatar">
+                            <div class="review-content">
+                                <div class="review-header">
+                                    <span class="review-author">${r.author}</span>
+                                    <span class="review-date">${formatDateTime(r.timestamp)}</span>
+                                </div>
+                                <div class="review-rating">${'★'.repeat(r.rating || 5)}${'☆'.repeat(5 - (r.rating || 5))}</div>
+                                <p class="review-text">${r.text}</p>
+                                ${r.image ? `<img src="${r.image}" alt="Фото отзыва" class="review-image">` : ''}
+                                <div class="review-actions">
+                                    ${isOwn ? `<button class="btn-edit" data-id="${r.id || ''}" data-product="${laptopId}">Редактировать</button> <button class="btn-delete" data-id="${r.id || ''}" data-product="${laptopId}">Удалить</button>` : ''}
+                                    <button class="btn-reply-toggle">Ответить</button>
+                                </div>
+                                <div class="review-reply-section" style="display:none;">${replySection}</div>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+            container.innerHTML = hasAny ? allReviewsHTML : '<p class="no-reviews">Пока никто не оставил отзыв. Будьте первым!</p>';
+            const avg = calculateAverageRating();
+            document.getElementById('average-rating').textContent = avg > 0 ? `Средняя оценка сайта: ★ ${avg}/5` : '';
+            document.querySelectorAll('.btn-reply-toggle').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const section = btn.closest('.review-item').querySelector('.review-reply-section');
+                    section.style.display = section.style.display === 'block' ? 'none' : 'block';
+                });
+            });
+            document.querySelectorAll('.reply-form').forEach(form => {
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const text = e.target.querySelector('textarea').value.trim();
+                    if (!text) return;
+                    const parent = form.dataset.parent;
+                    const productId = form.dataset.product;
+                    const author = currentUser ? currentUser.username : 'Гость';
+                    const avatar = currentUser ? currentUser.avatar : null;
+                    const timestamp = Date.now();
+                    const reviews = loadReviews();
+                    let targetArray = [];
+                    let targetKey = 'site';
+                    if (productId) {
+                        targetKey = productId;
+                    }
+                    if (!reviews[targetKey]) reviews[targetKey] = [];
+                    const review = reviews[targetKey].find(r => r.id === parent);
+                    if (review) {
+                        if (!review.replies) review.replies = [];
+                        review.replies.push({ author, text, timestamp, avatar });
+                        saveReviews(reviews);
+                        renderAllReviews();
+                    }
+                });
+            });
+            updateLanguageContent();
+        }
+        function saveUser(user) {
+            localStorage.setItem('nexusbyte_user', JSON.stringify(user));
+            currentUser = user;
+            updateAuthWidget();
+            updateAvatarDisplay();
+            updateUserDisplay();
+        }
+        function updateAuthWidget() {
+            const widget = document.getElementById('auth-widget');
+            if (currentUser) {
+                widget.style.display = 'none';
+            } else {
+                widget.style.display = 'block';
+            }
+        }
+        function updateAvatarDisplay() {
+            const userWidget = document.querySelector('.user-widget');
+            const avatarImg = document.getElementById('user-avatar');
+            const profileAvatar = document.getElementById('profile-avatar');
+            const avatarPlaceholder = document.getElementById('avatar-placeholder');
+            if (currentUser) {
+                userWidget.style.display = 'flex';
+                if (currentUser.avatar) {
+                    avatarImg.src = currentUser.avatar;
+                    avatarImg.style.display = 'block';
+                    avatarPlaceholder.style.display = 'none';
+                } else {
+                    avatarImg.style.display = 'none';
+                    avatarPlaceholder.style.display = 'flex';
+                }
+                if (profileAvatar) {
+                    profileAvatar.src = currentUser.avatar || '';
+                    if (!currentUser.avatar) {
+                        profileAvatar.style.background = '#333';
+                        profileAvatar.style.color = '#666';
+                        profileAvatar.textContent = '👤';
+                    } else {
+                        profileAvatar.style.background = '';
+                        profileAvatar.style.color = '';
+                        profileAvatar.textContent = '';
+                    }
+                }
+            } else {
+                userWidget.style.display = 'none';
+            }
+        }
+        function updateUserDisplay() {
+            const displayNameHeader = document.getElementById('user-display');
+            const displayNameProfile = document.getElementById('user-display-profile');
+            if (currentUser && currentUser.username) {
+                displayNameHeader.textContent = currentUser.username;
+                displayNameHeader.style.display = 'block';
+                displayNameProfile.textContent = currentUser.username;
+                displayNameProfile.style.display = 'block';
+            } else {
+                displayNameHeader.style.display = 'none';
+                displayNameProfile.style.display = 'none';
+            }
+        }
+        function showProfilePage() {
+            document.getElementById('main-content').style.display = 'none';
+            document.getElementById('profile-page').style.display = 'block';
+            document.querySelector('.header-menu').style.display = 'none';
+            document.getElementById('profile-phone').value = currentUser.phone || '';
+            document.getElementById('profile-address').value = currentUser.address || '';
+            document.getElementById('profile-pickup').value = currentUser.pickupPoint || '';
+            renderOrders();
+            renderCartPreview();
+        }
+        function showMainPage() {
+            document.getElementById('main-content').style.display = 'block';
+            document.getElementById('profile-page').style.display = 'none';
+            document.getElementById('documentation').style.display = 'none';
+            document.querySelector('.header-menu').style.display = 'flex';
+        }
+        function renderOrders() {
+            const ordersContainer = document.getElementById('paid-orders');
+            if (!currentUser || !currentUser.orders || currentUser.orders.length === 0) {
+                ordersContainer.innerHTML = '<p style="text-align:center; opacity:0.7; margin:2rem 0;">Нет оплаченных заказов</p>';
+                return;
+            }
+            ordersContainer.innerHTML = currentUser.orders.map((order, idx) => {
+                const orderDate = new Date(order.timestamp);
+                const formattedDate = orderDate.toLocaleDateString('ru-RU');
+                const formattedTime = orderDate.toLocaleTimeString('ru-RU');
+                return `
+                    <div class="order-item">
+                        <div class="order-header">
+                            <span>Заказ от ${formattedDate} ${formattedTime}</span>
+                            <span>₽${order.total.toLocaleString('ru-RU')}</span>
+                        </div>
+                        <div class="order-details">
+                            <p><strong>Адрес:</strong> ${order.deliveryAddress}</p>
+                            <p><strong>Телефон:</strong> ${order.phone}</p>
+                            <p><strong>Товары:</strong> ${order.items.map(i => i.name + ' ×' + i.quantity).join(', ')}</p>
+                            <p><strong>Пункт выдачи:</strong> ${order.pickupPoint || 'Не указан'}</p>
+                        </div>
+                        <button class="btn cancel-order-btn" data-index="${idx}">Отменить заказ и вернуть средства</button>
+                    </div>
+                `;
+            }).join('');
+        }
+        function renderCartPreview() {
+            const previewItems = document.getElementById('cart-preview-items');
+            const totalEl = document.getElementById('cart-preview-total');
+            if (cart.length === 0) {
+                previewItems.innerHTML = '<p>Корзина пуста</p>';
+                totalEl.textContent = 'Итого: ₽0';
+                document.getElementById('go-to-checkout').style.display = 'none';
+                return;
+            }
+            let html = '';
+            let total = 0;
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                html += `
+                    <div class="cart-preview-item">
+                        <div>${item.name} ×${item.quantity}</div>
+                        <div>₽${itemTotal.toLocaleString('ru-RU')}</div>
+                    </div>
+                `;
+            });
+            previewItems.innerHTML = html;
+            totalEl.textContent = `Итого: ₽${total.toLocaleString('ru-RU')}`;
+            document.getElementById('go-to-checkout').style.display = 'block';
+        }
+        function saveUsers(users) {
+            localStorage.setItem('nexusbyte_login_users', JSON.stringify(users));
+        }
+        function getUsers() {
+            return JSON.parse(localStorage.getItem('nexusbyte_login_users')) || {};
+        }
+        function updateLanguageContent() {
+            const elements = document.querySelectorAll('[data-ru][data-en]');
+            elements.forEach(el => {
+                if (currentLanguage === 'en') {
+                    el.textContent = el.getAttribute('data-en');
+                } else {
+                    el.textContent = el.getAttribute('data-ru');
+                }
+            });
+            const h1 = document.querySelector('header h1');
+            if (h1) {
+                h1.textContent = currentLanguage === 'en' ? 'NexusByte LLC' : 'ООО "NexusByte"';
+            }
+            const title = document.querySelector('title');
+            if (title) {
+                title.textContent = currentLanguage === 'en' ? 'NexusByte LLC — Laptops of the Future' : 'ООО "NexusByte" — Ноутбуки будущего';
+            }
+        }
+        function switchLanguage() {
+            currentLanguage = currentLanguage === 'ru' ? 'en' : 'ru';
+            document.getElementById('lang-switcher').textContent = currentLanguage === 'ru' ? 'EN' : 'RU';
+            updateLanguageContent();
+            const authorInput = document.getElementById('review-author-global');
+            if (currentUser) {
+                authorInput.placeholder = currentLanguage === 'en' ? 'Your Name' : 'Введите ваше имя';
+            } else {
+                authorInput.placeholder = currentLanguage === 'en' ? 'Enter your name' : 'Введите ваше имя';
+            }
+        }
+        function switchTheme() {
+            currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.body.setAttribute('data-theme', currentTheme);
+            localStorage.setItem('nexusbyte_theme', currentTheme);
+            document.getElementById('theme-switcher').textContent = currentTheme === 'dark' ? '☀️' : '🌙';
+        }
+        function renderLaptop(laptop) {
+            let imageUrl = laptopImages[laptop.name] || laptop.customImage || `https://picsum.photos/seed/nb${laptop.imgId}/280/180`;
+            if (imageUrl.includes('picsum.photos') && !laptop.imgId) {
+                imageUrl = `https://picsum.photos/seed/nb${laptop.id}/280/180`;
+            }
+            const inStock = laptop.stock > 0;
+            const stockText = inStock ? `Осталось: ${laptop.stock} шт.` : 'Нет в наличии';
+            const stockClass = inStock ? 'product-stock' : 'product-stock out-of-stock';
+            const stockColor = inStock ? 'var(--primary)' : 'red';
+            const badgeHtml = !inStock ? '<div class="product-badge" style="background: red;">ПРЕДЗАКАЗ</div>' : (laptop.stock <= 3 ? '<div class="product-badge">МАЛО</div>' : '');
+            const ratingHtml = '★'.repeat(Math.floor(laptop.rating)) + '☆'.repeat(5 - Math.floor(laptop.rating)) + ` (${laptop.rating})`;
+            return `
+                <div class="product-card" data-id="${laptop.id}">
+                    ${badgeHtml}
+                    <img src="${imageUrl}" alt="${laptop.name}" class="product-image">
+                    <h3 class="product-title">${laptop.name}</h3>
+                    <p class="product-specs">${laptop.specs}</p>
+                    <div class="product-rating">${ratingHtml}</div>
+                    <div class="product-price">₽${laptop.price.toLocaleString('ru-RU')}</div>
+                    <div class="${stockClass}" style="color: ${stockColor};">${stockText}</div>
+                    <button class="btn add-to-cart" data-id="${laptop.id}">Купить</button>
+                    <label><input type="checkbox" class="compare-checkbox" data-id="${laptop.id}"> Сравнить</label>
+                    ${!inStock ? `<div class="preorder-section"><button class="btn preorder-btn" data-id="${laptop.id}">Уведомить о поступлении</button></div>` : ''}
+                </div>
+            `;
+        }
+        function applyFiltersAndSort() {
+            const minPrice = document.getElementById('filter-price-min').valueAsNumber || 0;
+            const maxPrice = document.getElementById('filter-price-max').valueAsNumber || Infinity;
+            const ram = document.getElementById('filter-ram').value;
+            const ssd = document.getElementById('filter-ssd').value;
+            const type = document.getElementById('filter-type').value;
+            const sortBy = document.getElementById('sort-by').value;
+            let filteredLaptops = laptops.filter(l => 
+                l.price >= minPrice && l.price <= maxPrice &&
+                (ram === '' || l.ram == ram) &&
+                (ssd === '' || l.ssd == ssd) &&
+                (type === '' || l.type === type)
+            );
+            switch (sortBy) {
+                case 'price-asc':
+                    filteredLaptops.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-desc':
+                    filteredLaptops.sort((a, b) => b.price - a.price);
+                    break;
+                case 'rating-desc':
+                    filteredLaptops.sort((a, b) => b.rating - a.rating);
+                    break;
+                default:
+                    // default sorting (by id)
+            }
+            const container = document.getElementById('products-container');
+            container.innerHTML = filteredLaptops.map(renderLaptop).join('');
+            // Re-initialize compare checkboxes after render
+            initCompareCheckboxes();
+        }
+        function initCompareCheckboxes() {
+            document.querySelectorAll('.compare-checkbox').forEach(checkbox => {
+                const id = parseInt(checkbox.dataset.id);
+                checkbox.checked = compareList.includes(id);
+                checkbox.onchange = function() {
+                    if (this.checked) {
+                        if (!compareList.includes(id)) compareList.push(id);
+                    } else {
+                        compareList = compareList.filter(i => i !== id);
+                    }
+                    localStorage.setItem('nexusbyte_compare_list', JSON.stringify(compareList));
+                    document.getElementById('compare-section').style.display = compareList.length > 1 ? 'block' : 'none';
+                };
+            });
+        }
+        function renderCompareTable() {
+            if (compareList.length < 2) return;
+            const laptopsToCompare = laptops.filter(l => compareList.includes(l.id));
+            if (laptopsToCompare.length < 2) return;
+            let html = '<table class="compare-table"><tr><th>Характеристика</th>';
+            laptopsToCompare.forEach(l => {
+                html += `<th>${l.name}</th>`;
+            });
+            html += '</tr>';
+            const specs = ['specs', 'price', 'type', 'ram', 'ssd', 'stock', 'rating'];
+            const specLabels = {
+                'specs': 'Спецификация',
+                'price': 'Цена',
+                'type': 'Тип',
+                'ram': 'ОЗУ',
+                'ssd': 'Накопитель',
+                'stock': 'В наличии',
+                'rating': 'Рейтинг'
+            };
+            specs.forEach(spec => {
+                html += `<tr><td>${specLabels[spec] || spec}</td>`;
+                laptopsToCompare.forEach(l => {
+                    let val = l[spec];
+                    if (spec === 'price') val = '₽' + val.toLocaleString('ru-RU');
+                    if (spec === 'stock') val = val > 0 ? val + ' шт.' : 'Нет';
+                    if (spec === 'rating') val = '★'.repeat(Math.floor(val)) + '☆'.repeat(5 - Math.floor(val));
+                    html += `<td>${val}</td>`;
+                });
+                html += '</tr>';
+            });
+            html += '</table>';
+            document.getElementById('compare-results').innerHTML = html;
+        }
+        // --- СКРИПТЫ ---
+        document.addEventListener('DOMContentLoaded', () => {
+            applyFiltersAndSort();
+            renderAllReviews();
+            updateCartUI();
+            updateAuthWidget();
+            updateAvatarDisplay();
+            updateUserDisplay();
+            updateLanguageContent();
+            showMainPage();
+            // Инициализация FAQ
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    item.classList.toggle('active');
+                    const answer = item.nextElementSibling;
+                    if (answer.style.display === 'block') {
+                        answer.style.display = 'none';
+                        item.querySelector('.toggle').textContent = '+';
+                    } else {
+                        faqItems.forEach(otherItem => {
+                            if (otherItem !== item) {
+                                otherItem.classList.remove('active');
+                                otherItem.nextElementSibling.style.display = 'none';
+                                otherItem.querySelector('.toggle').textContent = '+';
+                            }
+                        });
+                        answer.style.display = 'block';
+                        item.querySelector('.toggle').textContent = '-';
+                    }
+                });
+            });
+            // Кнопка "Задать свой вопрос"
+            document.getElementById('ask-question-btn').addEventListener('click', () => {
+                const form = document.getElementById('question-form');
+                form.style.display = form.style.display === 'block' ? 'none' : 'block';
+            });
+            // Звёзды
+            document.querySelectorAll('.star').forEach(star => {
+                star.addEventListener('click', () => {
+                    const value = parseInt(star.dataset.value);
+                    document.getElementById('review-rating').value = value;
+                    document.querySelectorAll('.star').forEach((s, i) => {
+                        s.textContent = i < value ? '★' : '☆';
+                    });
+                });
+            });
+            // Поиск по отзывам
+            document.getElementById('review-search').addEventListener('input', (e) => {
+                const query = e.target.value;
+                const originalHTML = renderAllReviewsToString();
+                const filteredHTML = filterReviews(originalHTML, query);
+                document.getElementById('all-reviews-container').innerHTML = filteredHTML;
+                updateLanguageContent();
+            });
+            // Переключение языка
+            document.getElementById('lang-switcher').addEventListener('click', switchLanguage);
+            // Переключение темы
+            document.getElementById('theme-switcher').addEventListener('click', switchTheme);
+            // Фильтры
+            document.getElementById('apply-filters-btn').addEventListener('click', applyFiltersAndSort);
+            document.getElementById('sort-by').addEventListener('change', applyFiltersAndSort);
+            // Сравнение
+            document.getElementById('compare-btn').addEventListener('click', renderCompareTable);
+            initCompareCheckboxes();
+            // Чат-бот
+            const chatbotBtn = document.getElementById('chatbot-btn');
+            const chatbotWindow = document.getElementById('chatbot-window');
+            const chatbotMessages = document.getElementById('chatbot-messages');
+            const chatbotInput = document.getElementById('chatbot-input');
+            const chatbotSendBtn = document.getElementById('chatbot-send-btn');
+            chatbotBtn.addEventListener('click', () => {
+                chatbotWindow.style.display = chatbotWindow.style.display === 'block' ? 'none' : 'block';
+            });
+            // --- РАСШИРЕННЫЙ ЧАТ-БОТ ---
+            const botResponses = {
+                // Приветствие и прощание
+                "привет": "Привет! Я бот поддержки NexusByte. Могу ли я чем-то вам помочь?",
+                "здравствуйте": "Здравствуйте! Я бот поддержки NexusByte. Чем могу быть полезен?",
+                "добрый день": "Добрый день! Я бот поддержки NexusByte. Какой у вас вопрос?",
+                "пока": "До свидания! Хорошего дня!",
+                "спасибо": "Пожалуйста! Если будут еще вопросы, обращайтесь.",
+
+                // Гарантия
+                "гарантия": "Мы предоставляем гарантию до 3 лет на всю технику. Подробнее читайте в разделе 'О нас'.",
+                "ремонт": "Мы предоставляем гарантийный ремонт. Обратитесь в техническую поддержку.",
+                "сервис": "У нас есть сервисный центр. Подробности в техподдержке.",
+
+                // Доставка
+                "доставка": "Доставка по всей России. Бесплатно при заказе от 50 000 ₽.",
+                "самовывоз": "Доступен самовывоз из пунктов выдачи. Информация при оформлении заказа.",
+                "пункт выдачи": "Пункт выдачи можно выбрать при оформлении заказа.",
+                "когда": "Сроки доставки зависят от вашего региона. Обычно 2-7 дней с момента отправки.",
+
+                // Скидки и акции
+                "скидка": "Следите за акциями в наших социальных сетях и с помощью промокодов.",
+                "акция": "Информация об акциях будет на главной странице или в рассылке.",
+                "промокод": "Промокод можно ввести в корзине перед оформлением заказа.",
+
+                // Товары
+                "ноутбук": "У нас представлены ноутбуки для бизнеса, игр и повседневного использования. Смотрите каталог.",
+                "цена": "Цены на ноутбуки указаны на странице товара. Вы можете отсортировать по цене.",
+                "характеристики": "Характеристики каждого ноутбука указаны на его странице.",
+                "сравнить": "Вы можете использовать функцию сравнения в каталоге.",
+
+                // Заказы
+                "заказ": "Оформить заказ можно через корзину. Требуется авторизация.",
+                "статус": "Статус заказа можно посмотреть в личном кабинете.",
+                "отменить": "Отменить заказ можно в личном кабинете до его отправки.",
+                "оплата": "Доступны различные способы оплаты, включая карты и рассрочку.",
+
+                // О нас
+                "о нас": "ООО 'NexusByte'. Мы собираем ноутбуки под ваши задачи. Подробности на странице 'О нас'.",
+                "контакт": "Наши контакты находятся внизу страницы и в разделе 'О нас'.",
+                "телефон": "Наш контактный телефон: +79959079760 (Константин).",
+                "адрес": "Наш адрес: г. Москва, ул. Технопарковая, д. 10.",
+
+                // Поддержка
+                "поддержка": "Для связи с поддержкой нажмите 'Поддержка' в меню или используйте форму ниже.",
+                "менеджер": "Свяжитесь с менеджером через форму 'Поддержка' или в чате.",
+                "ошибка": "Если вы столкнулись с ошибкой, пожалуйста, сообщите нам через форму 'Поддержка'."
+            };
+
+            function addBotMessage(text) {
+                const messageElement = document.createElement('div');
+                messageElement.textContent = 'Бот: ' + text;
+                messageElement.style.textAlign = 'left'; // Сообщения бота слева
+                chatbotMessages.appendChild(messageElement);
+                chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+            }
+
+            function addUserMessage(text) {
+                const messageElement = document.createElement('div');
+                messageElement.textContent = 'Вы: ' + text;
+                messageElement.style.textAlign = 'right'; // Сообщения пользователя справа
+                chatbotMessages.appendChild(messageElement);
+                chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+            }
+
+            chatbotSendBtn.addEventListener('click', () => {
+                const text = chatbotInput.value.trim().toLowerCase();
+                if (!text) return;
+                addUserMessage(chatbotInput.value);
+                chatbotInput.value = '';
+
+                let response = "Извините, я не понял. Попробуйте спросить о гарантии, доставке, скидках, товарах, заказах, компании или поддержке.";
+                for (const [key, value] of Object.entries(botResponses)) {
+                    if (text.includes(key)) {
+                        response = value;
+                        break;
+                    }
+                }
+
+                // Проверка на более сложные фразы или вопросы
+                if (text.includes("сколько") && text.includes("стоит")) {
+                    response = "Цены на ноутбуки указаны в каталоге. Вы можете отсортировать по цене.";
+                } else if (text.includes("где") && text.includes("купить")) {
+                    response = "Вы можете купить ноутбуки на нашем сайте, добавив их в корзину.";
+                } else if (text.includes("как") && (text.includes("связаться") || text.includes("написать"))) {
+                    response = "Вы можете связаться с нами через форму 'Поддержка' в меню или по контактам внизу страницы.";
+                }
+
+                setTimeout(() => addBotMessage(response), 500);
+            });
+
+            chatbotInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    chatbotSendBtn.click();
+                }
+            });
+            // --- КОНЕЦ РАСШИРЕННОГО ЧАТ-БОТА ---
+
+            // Подписка на рассылку
+            document.getElementById('newsletter-subscribe-btn').addEventListener('click', () => {
+                const email = document.getElementById('newsletter-email').value;
+                if (!email || !email.includes('@')) {
+                    alert('Пожалуйста, введите корректный email.');
+                    return;
+                }
+                alert('Спасибо за подписку!');
+                document.getElementById('newsletter-email').value = '';
+            });
+            // Промокод
+            document.getElementById('apply-coupon-btn').addEventListener('click', () => {
+                const code = document.getElementById('coupon-input').value.toUpperCase();
+                const validCoupons = { 'SALE10': 0.1, 'WELCOME': 0.15, 'FREESHIP': 0 }; // 10%, 15%, бесплатная доставка (скидка 0% на товар)
+                if (validCoupons[code] !== undefined) {
+                    couponDiscount = validCoupons[code];
+                    appliedCoupon = code;
+                    localStorage.setItem('nexusbyte_coupon', code);
+                    document.getElementById('coupon-message').textContent = `Промокод "${code}" применён! Скидка ${(couponDiscount*100).toFixed(0)}%.`;
+                    renderCartModal(); // Обновляем итоговую сумму
+                } else {
+                    document.getElementById('coupon-message').textContent = 'Неверный промокод.';
+                }
+            });
+            // Запускаем PWA
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('sw.js')
+                    .then(registration => console.log('SW registered'))
+                    .catch(error => console.log('SW registration failed'));
+            }
+            // Yandex.Metrica (замените ID)
+            (function(m,e,t,r,i,k,a){
+                m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+                m[i].l=1*new Date();
+                k=e.createElement(t),a=e.getElementsByTagName(t)[0];
+                k.async=1;
+                k.src=r;
+                a.parentNode.insertBefore(k,a);
+            })(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");
+            ym(XXXXXX, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true });
+        });
+        function renderAllReviewsToString() {
+            const reviews = loadReviews();
+            let allReviewsHTML = '';
+            const siteReviews = reviews['site'] || [];
+            siteReviews.forEach(r => {
+                const avatar = r.avatar || 'https://via.placeholder.com/40/333333/ffffff?text=👤';
+                allReviewsHTML += `
+                    <div class="review-item">
+                        <img src="${avatar}" alt="Аватар" class="review-avatar">
+                        <div class="review-content">
+                            <div class="review-header">
+                                <span class="review-author">${r.author}</span>
+                                <span class="review-date">${formatDateTime(r.timestamp)}</span>
+                            </div>
+                            <div class="review-rating">${'★'.repeat(r.rating || 5)}${'☆'.repeat(5 - (r.rating || 5))}</div>
+                            <p class="review-text">${r.text}</p>
+                            ${r.image ? `<img src="${r.image}" alt="Фото отзыва" class="review-image">` : ''}
+                        </div>
+                    </div>
+                `;
+            });
+            for (const laptopId in reviews) {
+                if (laptopId === 'site') continue;
+                const laptop = laptops.find(l => l.id == laptopId);
+                if (!laptop) continue;
+                const productReviews = reviews[laptopId] || [];
+                if (productReviews.length === 0) continue;
+                allReviewsHTML += `<h3>Отзывы о: ${laptop.name}</h3>`;
+                productReviews.forEach(r => {
+                    const avatar = r.avatar || 'https://via.placeholder.com/40/333333/ffffff?text=👤';
+                    allReviewsHTML += `
+                        <div class="review-item">
+                            <img src="${avatar}" alt="Аватар" class="review-avatar">
+                            <div class="review-content">
+                                <div class="review-header">
+                                    <span class="review-author">${r.author}</span>
+                                    <span class="review-date">${formatDateTime(r.timestamp)}</span>
+                                </div>
+                                <div class="review-rating">${'★'.repeat(r.rating || 5)}${'☆'.repeat(5 - (r.rating || 5))}</div>
+                                <p class="review-text">${r.text}</p>
+                                ${r.image ? `<img src="${r.image}" alt="Фото отзыва" class="review-image">` : ''}
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+            return allReviewsHTML;
+        }
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('add-to-cart')) {
+                const id = parseInt(e.target.dataset.id);
+                const laptop = laptops.find(l => l.id === id);
+                if (!laptop || laptop.stock <= 0) {
+                    alert('Товар закончился или недоступен для заказа.');
+                    return;
+                }
+                const existing = cart.find(item => item.id === id);
+                if (existing) {
+                    if (existing.quantity >= laptop.stock) {
+                        alert('Превышено количество доступных товаров на складе.');
+                        return;
+                    }
+                    existing.quantity++;
+                } else {
+                    cart.push({ id: laptop.id, name: laptop.name, price: laptop.price, quantity: 1 });
+                }
+                saveCart();
+                // Анимация
+                const rect = e.target.getBoundingClientRect();
+                const cartRect = document.getElementById('cart-trigger').getBoundingClientRect();
+                const flyElement = document.createElement('div');
+                flyElement.className = 'cart-animation';
+                flyElement.textContent = '🛒';
+                flyElement.style.left = rect.left + 'px';
+                flyElement.style.top = rect.top + 'px';
+                document.body.appendChild(flyElement);
+                flyElement.style.setProperty('--target-x', (cartRect.left - rect.left) + 'px');
+                flyElement.style.setProperty('--target-y', (cartRect.top - rect.top) + 'px');
+                setTimeout(() => {
+                    document.body.removeChild(flyElement);
+                }, 1000);
+                alert(`Товар "${laptop.name}" добавлен в корзину!`);
+            }
+            if (e.target.classList.contains('btn-remove')) {
+                const index = parseInt(e.target.dataset.index);
+                cart.splice(index, 1);
+                saveCart();
+                renderCartModal();
+            }
+            if (e.target.classList.contains('btn-add-freq')) {
+                const id = parseInt(e.target.dataset.id);
+                const item = laptops.find(l => l.id === id) || defaultAccessories.find(a => a.id === id);
+                if (item) {
+                    const existing = cart.find(i => i.id === id);
+                    if (existing) {
+                        existing.quantity++;
+                    } else {
+                        cart.push({ id: item.id, name: item.name, price: item.price, quantity: 1 });
+                    }
+                    saveCart();
+                    renderCartModal();
+                    alert(`"${item.name}" добавлен в корзину.`);
+                }
+            }
+            if (e.target.id === 'open-login') {
+                document.getElementById('login-modal').style.display = 'flex';
+                isRegisterMode = false;
+                updateAuthForm();
+            }
+            if (e.target.id === 'close-cart') {
+                document.getElementById('cart-modal').style.display = 'none';
+            }
+            if (e.target.id === 'close-login') {
+                document.getElementById('login-modal').style.display = 'none';
+            }
+            if (e.target.id === 'close-recovery') {
+                document.getElementById('recovery-modal').style.display = 'none';
+                document.getElementById('recovery-result').style.display = 'none';
+            }
+            if (e.target.id === 'close-change-password') {
+                document.getElementById('change-password-modal').style.display = 'none';
+            }
+            if (e.target.id === 'close-support') {
+                document.getElementById('support-modal').style.display = 'none';
+                document.getElementById('support-result').style.display = 'none';
+            }
+            if (e.target.id === 'logout-btn') {
+                currentUser = null;
+                localStorage.removeItem('nexusbyte_user');
+                showMainPage();
+                updateAuthWidget();
+                updateAvatarDisplay();
+                updateUserDisplay();
+            }
+            if (e.target.id === 'back-to-catalog') {
+                showMainPage();
+            }
+            if (e.target.id === 'back-to-main') {
+                showMainPage();
+            }
+            if (e.target.id === 'show-recovery') {
+                e.preventDefault();
+                document.getElementById('login-modal').style.display = 'none';
+                document.getElementById('recovery-modal').style.display = 'flex';
+            }
+            if (e.target.id === 'change-password-btn') {
+                document.getElementById('change-password-modal').style.display = 'flex';
+            }
+            if (e.target.id === 'open-support') {
+                document.getElementById('support-modal').style.display = 'flex';
+            }
+            if (e.target.id === 'toggle-auth-mode') {
+                isRegisterMode = !isRegisterMode;
+                updateAuthForm();
+            }
+            if (e.target.id === 'change-avatar-btn') {
+                document.getElementById('avatar-input').click();
+            }
+            if (e.target.id === 'save-profile-btn') {
+                if (!currentUser) return;
+                const phone = document.getElementById('profile-phone').value.trim();
+                const address = document.getElementById('profile-address').value.trim();
+                const pickup = document.getElementById('profile-pickup').value.trim();
+                currentUser.phone = phone;
+                currentUser.address = address;
+                currentUser.pickupPoint = pickup;
+                saveUser(currentUser);
+                alert('Настройки сохранены!');
+                document.getElementById('delivery-address').value = address;
+                document.getElementById('phone-number').value = phone;
+                document.getElementById('pickup-point').value = pickup;
+            }
+            if (e.target.id === 'go-to-checkout') {
+                document.getElementById('cart-modal').style.display = 'flex';
+                renderCartModal();
+            }
+            if (e.target.classList.contains('cancel-order-btn')) {
+                const idx = parseInt(e.target.dataset.index);
+                if (!currentUser.orders || !currentUser.orders[idx]) return;
+                currentUser.orders.splice(idx, 1);
+                saveUser(currentUser);
+                alert('Заказ отменён. Средства возвращены.');
+                renderOrders();
+            }
+            if (e.target.id === 'user-avatar' || e.target.id === 'avatar-placeholder') {
+                if (currentUser) {
+                    showProfilePage();
+                } else {
+                    document.getElementById('login-modal').style.display = 'flex';
+                    isRegisterMode = false;
+                    updateAuthForm();
+                }
+            }
+            if (e.target.getAttribute('href') === '#documentation') {
+                e.preventDefault();
+                document.getElementById('main-content').style.display = 'none';
+                document.getElementById('documentation').style.display = 'block';
+                document.querySelector('.header-menu').style.display = 'none';
+            }
+            if (e.target.classList.contains('btn-delete')) {
+                const id = e.target.dataset.id;
+                const productId = e.target.dataset.product;
+                const reviews = loadReviews();
+                let targetArray = productId ? reviews[productId] : reviews['site'];
+                if (!targetArray) return;
+                const review = targetArray.find(r => r.id === id);
+                if (!review) return;
+                if (currentUser && currentUser.username === review.author) {
+                    if (confirm('Удалить отзыв?')) {
+                        reviews[productId || 'site'] = targetArray.filter(r => r.id !== id);
+                        saveReviews(reviews);
+                        renderAllReviews();
+                    }
+                }
+            }
+            if (e.target.classList.contains('btn-edit')) {
+                const id = e.target.dataset.id;
+                const productId = e.target.dataset.product;
+                const reviews = loadReviews();
+                let targetArray = productId ? reviews[productId] : reviews['site'];
+                if (!targetArray) return;
+                const review = targetArray.find(r => r.id === id);
+                if (!review || !(currentUser && currentUser.username === review.author)) return;
+                const newText = prompt('Отредактируйте отзыв:', review.text);
+                const newRating = prompt('Новая оценка (1-5):', review.rating);
+                if (newText === null || newRating === null) return;
+                const rating = Math.max(1, Math.min(5, parseInt(newRating) || review.rating));
+                review.text = newText.trim();
+                review.rating = rating;
+                review.timestamp = Date.now();
+                saveReviews(reviews);
+                renderAllReviews();
+            }
+            if (e.target.classList.contains('preorder-btn')) {
+                const id = parseInt(e.target.dataset.id);
+                const laptop = laptops.find(l => l.id === id);
+                if (laptop) {
+                    alert(`Вы будете уведомлены, когда "${laptop.name}" поступит в продажу.`);
+                    // Здесь можно добавить email пользователя в список ожидания
+                }
+            }
+            if (e.target.id === 'export-profile-btn') {
+                if (!currentUser) return;
+                const dataStr = "text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(currentUser, null, 2));
+                const downloadAnchorNode = document.createElement('a');
+                downloadAnchorNode.setAttribute("href", dataStr);
+                downloadAnchorNode.setAttribute("download", "nexusbyte_profile_data.json");
+                document.body.appendChild(downloadAnchorNode);
+                downloadAnchorNode.click();
+                downloadAnchorNode.remove();
+            }
+        });
+        document.getElementById('avatar-input').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file || !file.type.match('image.*')) {
+                alert('Пожалуйста, выберите изображение.');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                if (currentUser) {
+                    currentUser.avatar = event.target.result;
+                    saveUser(currentUser);
+                    updateAvatarDisplay();
+                }
+            };
+            reader.readAsDataURL(file);
+        });
+        function updateAuthForm() {
+            const title = document.getElementById('auth-title');
+            const submitBtn = document.getElementById('auth-submit-btn');
+            const toggleText = document.getElementById('toggle-auth-mode');
+            if (isRegisterMode) {
+                title.textContent = currentLanguage === 'en' ? 'Registration' : 'Регистрация';
+                submitBtn.textContent = currentLanguage === 'en' ? 'Register' : 'Зарегистрироваться';
+                toggleText.textContent = currentLanguage === 'en' ? 'Already have an account? Login' : 'Уже есть аккаунт? Войти';
+            } else {
+                title.textContent = currentLanguage === 'en' ? 'Personal Account Login' : 'Вход в личный кабинет';
+                submitBtn.textContent = currentLanguage === 'en' ? 'Login' : 'Войти';
+                toggleText.textContent = currentLanguage === 'en' ? 'No account? Register' : 'Нет аккаунта? Зарегистрироваться';
+            }
+        }
+        document.getElementById('auth-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('auth-username').value.trim();
+            const password = document.getElementById('auth-password').value;
+            if (username.length < 3 || password.length < 6) {
+                alert('Логин должен содержать минимум 3 символа, пароль - минимум 6 символов');
+                return;
+            }
+            const users = getUsers();
+            if (isRegisterMode) {
+                if (users[username]) {
+                    alert('Пользователь с таким логином уже существует!');
+                    return;
+                }
+                users[username] = {
+                    password: btoa(password),
+                    orders: [],
+                    phone: '',
+                    address: '',
+                    pickupPoint: '',
+                    avatar: null
+                };
+                saveUsers(users);
+                saveUser({ username, orders: [], phone: '', address: '', pickupPoint: '', avatar: null });
+                alert('Регистрация успешна!');
+                document.getElementById('login-modal').style.display = 'none';
+                showProfilePage();
+            } else {
+                if (users[username]) {
+                    if (users[username].password === btoa(password)) {
+                        const user = users[username];
+                        saveUser({
+                            username: user.username || username,
+                            orders: user.orders || [],
+                            phone: user.phone || '',
+                            address: user.address || '',
+                            pickupPoint: user.pickupPoint || '',
+                            avatar: user.avatar
+                        });
+                        document.getElementById('login-modal').style.display = 'none';
+                        showProfilePage();
+                    } else {
+                        alert('Неверный пароль!');
+                    }
+                } else {
+                    alert('Пользователь не найден!');
+                }
+            }
+        });
+        document.getElementById('cart-trigger').addEventListener('click', () => {
+            document.getElementById('cart-modal').style.display = 'flex';
+            renderCartModal();
+        });
+        document.getElementById('checkout-btn').addEventListener('click', function() {
+            if (cart.length === 0) {
+                alert('Корзина пуста!');
+                return;
+            }
+            const address = document.getElementById('delivery-address').value.trim();
+            const phone = document.getElementById('phone-number').value.trim();
+            const pickupPoint = document.getElementById('pickup-point').value.trim();
+            if (!address || !phone || !pickupPoint) {
+                alert('Заполните все поля: Адрес, Телефон, Пункт выдачи.');
+                return;
+            }
+            if (!currentUser) {
+                alert('Войдите в личный кабинет.');
+                return;
+            }
+            window.location.href = 'https://www.donationalerts.com/r/bolenpsixi4ecski';
+        });
+        document.getElementById('global-review-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const now = Date.now();
+            const timeSinceLastReview = now - lastReviewTime;
+            if (timeSinceLastReview < 5 * 60 * 1000) { // 5 минут в миллисекундах
+                alert('Вы можете оставлять отзывы не чаще одного раза в 5 минут.');
+                return;
+            }
+            let author = document.getElementById('review-author-global').value.trim();
+            if (currentUser && !author) {
+                author = currentUser.username;
+                document.getElementById('review-author-global').value = author;
+            }
+            const text = document.getElementById('review-text-global').value.trim();
+            const rating = parseInt(document.getElementById('review-rating').value) || 5;
+            const imageFile = document.getElementById('review-image').files[0];
+            if (!author || !text) {
+                alert('Заполните все поля.');
+                return;
+            }
+            const reviews = loadReviews();
+            if (!reviews['site']) reviews['site'] = [];
+            const newReview = {
+                id: Date.now().toString(),
+                author: author,
+                text: text,
+                rating: rating,
+                timestamp: Date.now(),
+                avatar: currentUser ? currentUser.avatar : null
+            };
+            if (imageFile) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    newReview.image = event.target.result;
+                    finishReview(newReview, reviews);
+                };
+                reader.readAsDataURL(imageFile);
+            } else {
+                finishReview(newReview, reviews);
+            }
+            function finishReview(reviewObj, reviewsObj) {
+                reviewsObj['site'].push(reviewObj);
+                saveReviews(reviewsObj);
+                document.getElementById('global-review-form').reset();
+                document.querySelectorAll('.star').forEach((s, i) => s.textContent = i < 5 ? '★' : '☆');
+                document.getElementById('review-rating').value = '5';
+                lastReviewTime = now;
+                localStorage.setItem('nexusbyte_last_review_time', now);
+                renderAllReviews();
+            }
+        });
+    </script>
+</body>
+</html>
